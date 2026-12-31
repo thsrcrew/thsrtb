@@ -19,14 +19,14 @@
   --line:#cfd3dc;
   --soft:#f1f3f7;
   --band:#1b2550;
-  --t0:#6d33b8;
-  --t1:#d1001f;
-  --t2:#c75300;
-  --t3:#0b7d3e;
-  --t5:#007f92;
-  --t6:#1c55cf;
+  --t0:#7c4fa6;
+  --t1:#d93545;
+  --t2:#d95d16;
+  --t3:#258750;
+  --t5:#1a7f94;
+  --t6:#3063a8;
   --t8:#1c1f27;
-  --t9:#b81f85;
+  --t9:#6e727a;
   /* Saturday light green tokens (Light mode) */
   --sat-bg:#81c784;
   --sat-ink:#0f2e1c;
@@ -57,14 +57,14 @@
     --sub:#a5abba;
     --line:#363c4a;
     --soft:#1c212c;
-    --t0:#bd93ff;
-    --t1:#ff6d78;
-    --t2:#ff9d45;
-    --t3:#4fd184;
-    --t5:#3fcfe2;
-    --t6:#7eabff;
-    --t8:#f3f4f7;
-    --t9:#ff83cb;
+    --t0:#9b6fc7;
+    --t1:#ee4c5b;
+    --t2:#f07932;
+    --t3:#42b574;
+    --t5:#35aec4;
+    --t6:#548bd4;
+    --t8:#fbfbfb;
+    --t9:#969ba3;
     /* Saturday light green tokens (Dark mode) */
     --sat-bg:#74c67a;
     --sat-ink:#092012;
@@ -96,14 +96,14 @@
   --sub:#a5abba;
   --line:#363c4a;
   --soft:#1c212c;
-  --t0:#bd93ff;
-  --t1:#ff6d78;
-  --t2:#ff9d45;
-  --t3:#4fd184;
-  --t5:#3fcfe2;
-  --t6:#7eabff;
-  --t8:#f3f4f7;
-  --t9:#ff83cb;
+  --t0:#9b6fc7;
+  --t1:#ee4c5b;
+  --t2:#f07932;
+  --t3:#42b574;
+  --t5:#35aec4;
+  --t6:#548bd4;
+  --t8:#fbfbfb;
+  --t9:#969ba3;
   --sat-bg:#74c67a;
   --sat-ink:#092012;
   --sat-line:#09201233;
@@ -335,11 +335,35 @@ h1{font-size:clamp(26px,5.2vw,40px);font-weight:900;line-height:1.1}
   .tabs button{flex:1;padding:0 6px;font-size:15px}
 }
 
-/* Legend & Train Type Colors */
-.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;padding-block:10px}
-.key span{white-space:nowrap}
-.key b{font-size:17px;margin-right:5px}
+/* Stopping Pattern Diagram Card (Replaces text legend, raised tappable button to zoom) */
+.key{padding-block:12px 8px}
+.pat-img-btn{
+  display:block;width:100%;max-width:760px;padding:0;margin:0;cursor:zoom-in;text-align:left;
+  border:2px solid var(--btn-border);border-radius:12px;overflow:hidden;
+  background:#161616;
+  box-shadow:0 3px 0 var(--btn-edge),0 4px 12px var(--btn-sh);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.pat-img-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-edge)}
+.pat-img-btn img{display:block;width:100%;height:auto}
+.pat-img-cap{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 12px;font-size:13px;font-weight:600;
+  background:var(--btn-bg);color:var(--sub);
+  border-top:1px solid var(--line);
+}
 .c0{color:var(--t0)}.c1{color:var(--t1)}.c2{color:var(--t2)}.c3{color:var(--t3)}.c5{color:var(--t5)}.c6{color:var(--t6)}.c8{color:var(--t8)}.c9{color:var(--t9)}
+
+/* Lightbox Dialog for Zoomed Stopping Pattern Image */
+#imgDlg{
+  width:min(1100px,calc(100vw - 16px));max-height:92vh;border-top:0;
+  background:#14161b;color:#fff;border-radius:12px;padding:0;
+}
+#imgDlg>div{padding:10px;max-height:92vh;display:flex;flex-direction:column;gap:8px}
+#imgDlg .img-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px}
+#imgDlg .img-bar b{font-size:16px;color:#fff}
+#imgDlg .img-scroll{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:#161616}
+#imgDlg img{display:block;width:100%;min-width:640px;height:auto}
 
 /* Station Departure Board (Direction-colored outer border + Day-colored header/hours + Raised minute buttons) */
 .board{
@@ -581,6 +605,17 @@ dialog h2 small{font-size:15px;font-family:"Noto Sans CJK TC","Noto Sans TC",san
 </footer>
 
 <dialog id="dlg"></dialog>
+<dialog id="imgDlg">
+  <div>
+    <div class="img-bar">
+      <b>各車次停靠模式（可左右滑動或雙指縮放）</b>
+      <button type="button" class="cl" id="imgCl" style="float:none">關閉</button>
+    </div>
+    <div class="img-scroll">
+      <img src="stopping-pattern.jpg" alt="各車次停靠模式圖">
+    </div>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -712,8 +747,8 @@ function initStatic() {
   $("day3").innerHTML = dayBtns;
   $("day2").innerHTML = `<button type="button" data-v="a" aria-pressed="true">全部</button>` + dayBtns;
 
-  // Legends
-  const keyHtml = TYPES.map(([k, lbl]) => `<span><b class="n c${k}">${k}</b>${lbl}</span>`).join("");
+  // Stopping pattern diagram (replaces text legend)
+  const keyHtml = `<button type="button" class="pat-img-btn" data-zoom-pattern="1" aria-label="放大檢視各車次停靠模式"><img src="stopping-pattern.jpg" alt="各車次停靠模式圖"><div class="pat-img-cap"><span>各車次停靠模式</span><span>點擊放大 ⤢</span></div></button>`;
   document.querySelectorAll("[data-key]").forEach(el => el.innerHTML = keyHtml);
 }
 
@@ -1112,8 +1147,13 @@ function bindEvents() {
     renderTrainView();
   });
 
-  // Click any train button or special item to open dialog
+  // Click any train button, special item, or stopping-pattern image
   document.addEventListener("click", e => {
+    if (e.target.closest("[data-zoom-pattern]")) {
+      const idlg = $("imgDlg");
+      if (idlg && !idlg.open) idlg.showModal();
+      return;
+    }
     const el = e.target.closest("[data-n]");
     if (el) openTrainDialog(el.dataset.n);
   });
@@ -1122,6 +1162,10 @@ function bindEvents() {
   $("dlg").addEventListener("click", e => {
     if (e.target === $("dlg")) $("dlg").close();
   });
+  $("imgDlg").addEventListener("click", e => {
+    if (e.target === $("imgDlg")) $("imgDlg").close();
+  });
+  $("imgCl").addEventListener("click", () => $("imgDlg").close());
 
   // Theme toggle: auto -> light -> dark -> auto
   $("themeBtn").addEventListener("click", () => {
@@ -1131,6 +1175,11 @@ function bindEvents() {
 
   // Hook for Android hardware back button
   window.onAndroidBack = function() {
+    const idlg = $("imgDlg");
+    if (idlg && idlg.open) {
+      idlg.close();
+      return true;
+    }
     const dlg = $("dlg");
     if (dlg && dlg.open) {
       dlg.close();
