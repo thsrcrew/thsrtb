@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2550">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="THSRTB">
+<title>THSRTB 高鐵新時刻表 2027–2028</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#ffffff;
+  --ink:#14171f;
+  --sub:#5a6070;
+  --line:#cfd3dc;
+  --soft:#f1f3f7;
+  --band:#1b2550;
+  --t0:#6d33b8;
+  --t1:#d1001f;
+  --t2:#c75300;
+  --t3:#0b7d3e;
+  --t5:#007f92;
+  --t6:#1c55cf;
+  --t8:#1c1f27;
+  --t9:#b81f85;
+  /* Saturday light green tokens (Light mode) */
+  --sat-bg:#81c784;
+  --sat-ink:#0f2e1c;
+  --sat-line:#0f2e1c33;
+  --sat-soft:#e8f5e9;
+  --sat-chip:#c8e6c9;
+  --sat-text:#1b5e20;
+  --sat-head:#a5d6a7;
+  /* Direction border colors (Light mode) */
+  --dir-south:#1f9d55;
+  --dir-south-bg:#e7f8ee;
+  --dir-south-edge:#15703c;
+  --dir-north:#1d6fe2;
+  --dir-north-bg:#e8f2ff;
+  --dir-north-edge:#134ea3;
+  --dir-color:var(--dir-south);
+  /* Raised 3D button tokens (Light mode) */
+  --btn-bg:linear-gradient(180deg,#ffffff 0%,#f0f3f8 100%);
+  --btn-border:#c5cbd8;
+  --btn-edge:#aeb6c6;
+  --btn-hi:rgba(255,255,255,0.92);
+  --btn-sh:rgba(20,23,31,0.12);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#12151c;
+    --ink:#eceef3;
+    --sub:#a5abba;
+    --line:#363c4a;
+    --soft:#1c212c;
+    --t0:#bd93ff;
+    --t1:#ff6d78;
+    --t2:#ff9d45;
+    --t3:#4fd184;
+    --t5:#3fcfe2;
+    --t6:#7eabff;
+    --t8:#f3f4f7;
+    --t9:#ff83cb;
+    /* Saturday light green tokens (Dark mode) */
+    --sat-bg:#74c67a;
+    --sat-ink:#092012;
+    --sat-line:#09201233;
+    --sat-soft:#182e1e;
+    --sat-chip:#23472c;
+    --sat-text:#98e6a0;
+    --sat-head:#4ca657;
+    /* Direction border colors (Dark mode) */
+    --dir-south:#34d075;
+    --dir-south-bg:#143322;
+    --dir-south-edge:#1d7c46;
+    --dir-north:#55a0ff;
+    --dir-north-bg:#142844;
+    --dir-north-edge:#1f5ba8;
+    /* Raised 3D button tokens (Dark mode) */
+    --btn-bg:linear-gradient(180deg,#262d3d 0%,#1a1f2b 100%);
+    --btn-border:#3f485c;
+    --btn-edge:#0b0e14;
+    --btn-hi:rgba(255,255,255,0.11);
+    --btn-sh:rgba(0,0,0,0.42);
+  }
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#12151c;
+  --ink:#eceef3;
+  --sub:#a5abba;
+  --line:#363c4a;
+  --soft:#1c212c;
+  --t0:#bd93ff;
+  --t1:#ff6d78;
+  --t2:#ff9d45;
+  --t3:#4fd184;
+  --t5:#3fcfe2;
+  --t6:#7eabff;
+  --t8:#f3f4f7;
+  --t9:#ff83cb;
+  --sat-bg:#74c67a;
+  --sat-ink:#092012;
+  --sat-line:#09201233;
+  --sat-soft:#182e1e;
+  --sat-chip:#23472c;
+  --sat-text:#98e6a0;
+  --sat-head:#4ca657;
+  --dir-south:#34d075;
+  --dir-south-bg:#143322;
+  --dir-south-edge:#1d7c46;
+  --dir-north:#55a0ff;
+  --dir-north-bg:#142844;
+  --dir-north-edge:#1f5ba8;
+  --btn-bg:linear-gradient(180deg,#262d3d 0%,#1a1f2b 100%);
+  --btn-border:#3f485c;
+  --btn-edge:#0b0e14;
+  --btn-hi:rgba(255,255,255,0.11);
+  --btn-sh:rgba(0,0,0,0.42);
+}
+body.dir-S{--dir-color:var(--dir-south)}
+body.dir-N{--dir-color:var(--dir-north)}
+
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:14px}
+.n{font-family:"Roboto Condensed","Barlow Semi Condensed","Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Sticky Period Timeline (Raised Buttons) */
+.axis{background:var(--band);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+.axis .w{padding-block:8px 8px}
+.axis ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;list-style:none;margin:0;padding:0;position:relative}
+.axis ol::before{content:"";position:absolute;left:8.33%;right:8.33%;top:15px;height:2px;background:#5968a6;z-index:0}
+.axis button{
+  width:100%;min-height:54px;padding:4px 2px 5px;cursor:pointer;
+  display:grid;justify-items:center;align-content:start;line-height:1.22;position:relative;z-index:1;
+  border:1px solid #485896;border-radius:9px;
+  background:linear-gradient(180deg,#2c3c7a 0%,#1f2b5c 100%);
+  color:#dce2f5;
+  box-shadow:0 3px 0 #101736,0 4px 6px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .08s ease,box-shadow .08s ease,border-color .12s ease;
+}
+.axis button:active{transform:translateY(2px);box-shadow:0 1px 0 #101736,inset 0 1px 0 rgba(255,255,255,.12)}
+.axis i{width:12px;height:12px;border-radius:50%;background:#26346e;border:2px solid #aab3dc;margin:3px 0 3px;transition:transform .12s}
+.axis b{font-size:14px;font-weight:600;white-space:nowrap}
+.axis em{font-style:normal;font-weight:500;margin-right:3px}
+.axis small{font-size:11px;opacity:.9}
+.axis [aria-pressed=true]{
+  color:#fff;
+  border-color:#ffd056;
+  background:linear-gradient(180deg,#3d52a3 0%,#28397c 100%);
+  box-shadow:0 3px 0 #101736,0 0 0 1px #ffb400,inset 0 1px 0 rgba(255,255,255,.32);
+}
+.axis [aria-pressed=true] i{background:#ffb400;border-color:#fff;width:16px;height:16px;margin:1px 0 1px}
+.axis [aria-pressed=true] b{font-weight:700}
+@media(max-width:640px){
+  .axis .w{padding-inline:6px}
+  .axis ol{gap:4px}
+  .axis b{font-size:12px;text-align:center}
+  .axis em{display:block;margin:0;font-size:10px;opacity:.85}
+  .axis small{display:none}
+  .axis button{min-height:48px;padding:3px 1px 4px;border-radius:7px}
+}
+
+/* Top Bar & Raised Buttons */
+.top{padding-block:16px 12px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+.title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(26px,5.2vw,40px);font-weight:900;line-height:1.1}
+.top p{color:var(--sub);font-size:14px;margin-top:4px}
+.theme-btn{
+  border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--ink);
+  border-radius:999px;padding:5px 14px;font-size:13px;min-height:34px;cursor:pointer;font-weight:700;
+  box-shadow:0 3px 0 var(--btn-edge),0 3px 6px var(--btn-sh),inset 0 1px 0 var(--btn-hi);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.theme-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-edge)}
+
+.tabs{display:flex;gap:7px;border:0}
+.tabs button{
+  border:1.5px solid var(--btn-border);border-radius:10px;
+  background:var(--btn-bg);color:var(--ink);
+  padding:0 16px;min-height:44px;cursor:pointer;font-weight:700;
+  box-shadow:0 3px 0 var(--btn-edge),0 4px 8px var(--btn-sh),inset 0 1px 0 var(--btn-hi);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.tabs button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-edge)}
+.tabs [aria-pressed=true]{
+  background:linear-gradient(180deg,#2c3652 0%,#14171f 100%);
+  color:#fff;border-color:#14171f;
+  box-shadow:0 3px 0 #090b10,0 4px 8px var(--btn-sh),inset 0 1px 0 rgba(255,255,255,.22);
+}
+:root[data-theme=dark] .tabs [aria-pressed=true]{
+  background:linear-gradient(180deg,#ffffff 0%,#d7dce6 100%);
+  color:#12151c;border-color:#ffffff;
+  box-shadow:0 3px 0 #8a94a8,inset 0 1px 0 #fff;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .tabs [aria-pressed=true]{
+    background:linear-gradient(180deg,#ffffff 0%,#d7dce6 100%);
+    color:#12151c;border-color:#ffffff;
+    box-shadow:0 3px 0 #8a94a8,inset 0 1px 0 #fff;
+  }
+}
+
+/* Controls (All Raised 3D Buttons) */
+.ctl{display:flex;flex-wrap:wrap;gap:10px 12px;padding-bottom:14px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:5px;border:0}
+.seg button{
+  border:1.5px solid var(--btn-border);border-radius:9px;
+  background:var(--btn-bg);color:var(--ink);
+  min-width:40px;min-height:42px;padding:0 10px;cursor:pointer;font-weight:600;
+  box-shadow:0 3px 0 var(--btn-edge),0 3px 6px var(--btn-sh),inset 0 1px 0 var(--btn-hi);
+  transition:transform .08s ease,box-shadow .08s ease,border-color .12s ease;
+}
+.seg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-edge)}
+.seg [aria-pressed=true]{
+  background:linear-gradient(180deg,#2c3652 0%,#14171f 100%);
+  color:#fff;border-color:#14171f;font-weight:800;
+  box-shadow:0 3px 0 #090b10,inset 0 1px 0 rgba(255,255,255,.22);
+}
+:root[data-theme=dark] .seg [aria-pressed=true]{
+  background:linear-gradient(180deg,#ffffff 0%,#d7dce6 100%);
+  color:#12151c;border-color:#ffffff;
+  box-shadow:0 3px 0 #8a94a8,inset 0 1px 0 #fff;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .seg [aria-pressed=true]{
+    background:linear-gradient(180deg,#ffffff 0%,#d7dce6 100%);
+    color:#12151c;border-color:#ffffff;
+    box-shadow:0 3px 0 #8a94a8,inset 0 1px 0 #fff;
+  }
+}
+
+/* Direction buttons: 南下 = Green border, 北上 = Blue border */
+.seg.dir-seg button{min-width:64px;padding:0 14px;font-weight:700}
+.seg.dir-seg button[data-v="S"][aria-pressed=true]{
+  background:var(--dir-south-bg);
+  color:var(--dir-south);
+  border:2.5px solid var(--dir-south);
+  box-shadow:0 3px 0 var(--dir-south-edge),0 4px 10px rgba(31,157,85,.28),inset 0 1px 0 var(--btn-hi);
+}
+.seg.dir-seg button[data-v="S"][aria-pressed=true]:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 var(--dir-south-edge);
+}
+.seg.dir-seg button[data-v="N"][aria-pressed=true]{
+  background:var(--dir-north-bg);
+  color:var(--dir-north);
+  border:2.5px solid var(--dir-north);
+  box-shadow:0 3px 0 var(--dir-north-edge),0 4px 10px rgba(29,111,226,.28),inset 0 1px 0 var(--btn-hi);
+}
+.seg.dir-seg button[data-v="N"][aria-pressed=true]:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 var(--dir-north-edge);
+}
+
+/* Saturday Light Green styling on Day-of-Week raised buttons */
+.seg button[data-v="5"]{
+  background:linear-gradient(180deg,#f1faf2 0%,var(--sat-soft) 100%);
+  color:var(--sat-text);border-color:var(--sat-bg);font-weight:700;
+  box-shadow:0 3px 0 #66a969,0 3px 6px var(--btn-sh),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.seg button[data-v="5"][aria-pressed=true]{
+  background:linear-gradient(180deg,#9be09e 0%,var(--sat-bg) 100%);
+  color:var(--sat-ink);border:2px solid #2e7d32;font-weight:900;
+  box-shadow:0 3px 0 #2e7d32,0 4px 8px rgba(76,175,80,.28),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.seg button[data-v="5"]:active{transform:translateY(2px);box-shadow:0 1px 0 #2e7d32}
+:root[data-theme=dark] .seg button[data-v="5"]{
+  background:linear-gradient(180deg,#21402a 0%,var(--sat-soft) 100%);
+  box-shadow:0 3px 0 #0c1f12,inset 0 1px 0 rgba(255,255,255,.12);
+}
+:root[data-theme=dark] .seg button[data-v="5"][aria-pressed=true]{
+  background:linear-gradient(180deg,#88d68e 0%,var(--sat-bg) 100%);
+  color:var(--sat-ink);border-color:#a5e8aa;
+  box-shadow:0 3px 0 #2b6e35,inset 0 1px 0 rgba(255,255,255,.4);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .seg button[data-v="5"]{
+    background:linear-gradient(180deg,#21402a 0%,var(--sat-soft) 100%);
+    box-shadow:0 3px 0 #0c1f12,inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  :root:not([data-theme=light]) .seg button[data-v="5"][aria-pressed=true]{
+    background:linear-gradient(180deg,#88d68e 0%,var(--sat-bg) 100%);
+    color:var(--sat-ink);border-color:#a5e8aa;
+    box-shadow:0 3px 0 #2b6e35,inset 0 1px 0 rgba(255,255,255,.4);
+  }
+}
+.seg button[data-v="6"]:not([aria-pressed=true]){color:var(--t1)}
+
+.ctl select{
+  height:42px;border:1.5px solid var(--btn-border);border-radius:9px;
+  background:var(--btn-bg);padding:0 12px;font-size:15px;font-weight:600;cursor:pointer;
+  box-shadow:0 3px 0 var(--btn-edge),0 3px 6px var(--btn-sh),inset 0 1px 0 var(--btn-hi);
+}
+.ctl input{
+  height:42px;border:1.5px solid var(--btn-border);border-radius:9px;
+  background:var(--bg);padding:0 12px;font-size:15px;width:9.5em;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.08);
+}
+
+/* Station Grid (Raised 3D Keycaps) */
+.st{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;border:0;margin-bottom:14px}
+.st button{
+  border:1.5px solid var(--btn-border);border-radius:9px;
+  background:var(--btn-bg);color:var(--ink);
+  min-height:42px;padding:0;cursor:pointer;font-weight:600;
+  box-shadow:0 3px 0 var(--btn-edge),0 3px 6px var(--btn-sh),inset 0 1px 0 var(--btn-hi);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.st button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-edge)}
+.st [aria-pressed=true]{
+  background:linear-gradient(180deg,#ffca3a 0%,#f5a600 100%);
+  color:#14171f;border-color:#d48900;font-weight:900;
+  box-shadow:0 3px 0 #b57300,0 4px 8px rgba(245,166,0,.3),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.st [aria-pressed=true]:active{transform:translateY(2px);box-shadow:0 1px 0 #b57300}
+@media(max-width:640px){
+  .st{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .st button{min-height:40px;font-size:15px;border-radius:8px}
+  .seg{gap:4px}
+  .seg button{padding:0 6px;min-width:38px;min-height:40px;font-size:15px;border-radius:8px}
+  .seg.dir-seg button{min-width:60px;padding:0 12px}
+  .tabs{width:100%;gap:6px}
+  .tabs button{flex:1;padding:0 6px;font-size:15px}
+}
+
+/* Legend & Train Type Colors */
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;padding-block:10px}
+.key span{white-space:nowrap}
+.key b{font-size:17px;margin-right:5px}
+.c0{color:var(--t0)}.c1{color:var(--t1)}.c2{color:var(--t2)}.c3{color:var(--t3)}.c5{color:var(--t5)}.c6{color:var(--t6)}.c8{color:var(--t8)}.c9{color:var(--t9)}
+
+/* Station Departure Board (Direction-colored outer border + Day-colored header/hours + Raised minute buttons) */
+.board{
+  border:3.5px solid var(--dir-color);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 14px var(--btn-sh);
+  transition:border-color .15s ease;
+}
+.board header{background:var(--day);color:var(--day-ink);display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:9px 14px}
+.board h2{font-size:26px;font-weight:900;line-height:1.3}
+.board header span{font-size:15px;font-weight:500}
+.board header span:last-child{margin-left:auto}
+.wk{--day:#1b2550;--day-ink:#fff;--day-line:#ffffff40}
+.sat{--day:var(--sat-bg);--day-ink:var(--sat-ink);--day-line:var(--sat-line)}
+.sun{--day:#c0142c;--day-ink:#fff;--day-line:#ffffff40}
+.hr{display:grid;grid-template-columns:52px minmax(0,1fr);border-top:1px solid var(--line)}
+.hr:nth-child(even){background:var(--soft)}
+.hr>b{background:var(--day);color:var(--day-ink);display:grid;place-items:center;font-size:24px;font-weight:700;border-top:1px solid var(--day-line);margin-top:-1px}
+.ms{display:flex;flex-wrap:wrap;padding:5px 6px;gap:6px}
+.m{
+  border:1.5px solid var(--btn-border);border-radius:9px;
+  background:var(--btn-bg);
+  cursor:pointer;width:58px;min-height:58px;padding:4px 2px;
+  display:grid;justify-items:center;align-content:center;line-height:1.1;position:relative;
+  box-shadow:0 3px 0 var(--btn-edge),0 2px 5px var(--btn-sh),inset 0 1px 0 var(--btn-hi);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.m:hover{filter:brightness(1.03)}
+.m:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-edge)}
+.m strong{font-size:26px;font-weight:700;line-height:1}
+.m small{font-size:12px;color:var(--sub);margin-top:3px}
+.m.x strong{border-bottom:3px double currentColor}
+.empty-board{padding:28px 16px;text-align:center;color:var(--sub)}
+.empty-board button{
+  margin-top:12px;border:2px solid var(--dir-color);border-radius:10px;
+  background:var(--btn-bg);color:var(--ink);padding:10px 18px;font-weight:800;cursor:pointer;
+  box-shadow:0 3px 0 var(--btn-edge),0 4px 8px var(--btn-sh),inset 0 1px 0 var(--btn-hi);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.empty-board button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-edge)}
+@media(max-width:520px){
+  .hr{grid-template-columns:42px minmax(0,1fr)}
+  .ms{padding:4px 5px;gap:5px}
+  .m{width:52px;min-height:54px;border-radius:8px}
+  .m strong{font-size:24px}
+  .board h2{font-size:22px}
+}
+
+/* Stop Exceptions List (Raised Clickable Cards) */
+.sp{margin-block:16px 36px}
+.sp h3{font-size:18px;margin-bottom:8px}
+.sp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;font-size:15px}
+.sp li{
+  border:1.5px solid var(--btn-border);border-radius:9px;
+  background:var(--btn-bg);
+  padding:8px 12px;display:flex;gap:10px;align-items:center;cursor:pointer;
+  box-shadow:0 3px 0 var(--btn-edge),0 2px 5px var(--btn-sh),inset 0 1px 0 var(--btn-hi);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.sp li::after{content:"›";margin-left:auto;color:var(--sub);font-size:18px;font-weight:700}
+.sp li:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-edge)}
+.sp li b{flex:none;width:7.2em;font-weight:700;font-size:16px}
+
+/* Train-by-Train Table (Direction-colored outer border + Raised train number buttons) */
+.scroll{
+  overflow:auto;-webkit-overflow-scrolling:touch;
+  border:3.5px solid var(--dir-color);border-radius:12px;max-height:74vh;
+  box-shadow:0 4px 14px var(--btn-sh);
+  transition:border-color .15s ease;
+}
+.tt{border-collapse:separate;border-spacing:0;font-size:15px;text-align:center}
+.tt td,.tt th{border-right:1px solid var(--line);padding:0 5px;height:29px;white-space:nowrap;font-weight:500;min-width:64px}
+.tt th:first-child{position:sticky;left:0;z-index:2;background:var(--ink);color:var(--bg);min-width:56px;font-weight:700;font-size:14px;border-color:var(--bg)}
+.tt tr.no th,.tt tr.no td{position:sticky;top:0;background:var(--bg);z-index:1;height:48px;border-bottom:2px solid var(--dir-color);padding:4px}
+.tt tr.no th:first-child{z-index:3;background:var(--ink)}
+.tt .no button{
+  border:1.5px solid var(--btn-border);border-radius:7px;
+  background:var(--btn-bg);font-weight:700;font-size:17px;cursor:pointer;
+  min-height:36px;width:100%;color:inherit;padding:0 4px;
+  box-shadow:0 2px 0 var(--btn-edge),inset 0 1px 0 var(--btn-hi);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.tt .no button:active{transform:translateY(2px);box-shadow:0 0 0 var(--btn-edge)}
+.tt .q td{font-size:13px;height:auto;vertical-align:top;padding-block:4px;color:var(--ink);line-height:1.3}
+.tt .hd td{border-bottom:1px solid var(--line)}
+.tt .p{color:var(--sub);opacity:.75}
+.tt .up{background:var(--soft)}
+.tt .o{color:var(--line)}
+.dots{display:grid;grid-template-columns:repeat(4,14px);justify-content:center;gap:1px;font-size:12px;line-height:1.3}
+.dots i{font-style:normal;color:var(--line);border-radius:3px}
+.dots i.on{color:var(--ink);font-weight:700}
+/* Saturday light green highlight in dots */
+.dots i.sat-dot.on{background:var(--sat-chip);color:var(--sat-text);font-weight:800}
+.sx{color:var(--t1)!important}
+.none{padding:30px;text-align:center;color:var(--sub)}
+
+/* Hourly Frequency & Base Pattern (Direction-colored border) */
+.hm{border-collapse:collapse;width:100%;text-align:center;font-size:16px}
+.hm th,.hm td{height:36px;border:1px solid var(--bg);padding:0;min-width:28px}
+.hm th{font-weight:600;font-size:14px}
+.hm th:first-child{position:sticky;left:0;background:var(--bg);text-align:left;min-width:44px;z-index:1;padding-inline:6px 4px}
+.hm td:last-child{font-weight:700;padding-inline:6px}
+.hs{
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:3.5px solid var(--dir-color);border-radius:12px;
+  box-shadow:0 4px 14px var(--btn-sh);
+  transition:border-color .15s ease;
+}
+.pat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:0 32px;margin-block:8px 36px}
+.pat div{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 0}
+.pat b{width:3em;flex:none}
+.pat span{font-size:22px;font-weight:700}
+.pat em{font-style:normal;margin-left:auto;font-size:14px;color:var(--sub);white-space:nowrap}
+#vh h2{font-size:21px;margin-block:20px 4px}
+
+/* Footer */
+footer{background:var(--band);color:#fff;font-size:13px;padding-block:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+footer a{color:#ffcf5c}
+
+/* Train Detail Dialog (Raised close button) */
+dialog{border:0;padding:0;width:min(440px,calc(100vw - 24px));max-height:86vh;background:var(--bg);color:var(--ink);border-top:10px solid var(--c);border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog>div{padding:16px 18px 20px;overflow-y:auto;max-height:calc(86vh - 10px)}
+dialog h2{font-size:32px;line-height:1.05;color:var(--c);font-weight:700}
+dialog h2 small{font-size:15px;font-family:"Noto Sans CJK TC","Noto Sans TC",sans-serif;margin-left:8px;font-weight:600}
+.cl{
+  float:right;border:1.5px solid var(--btn-border);background:var(--btn-bg);color:var(--ink);
+  min-height:40px;padding:0 16px;cursor:pointer;border-radius:9px;font-weight:700;
+  box-shadow:0 3px 0 var(--btn-edge),0 2px 5px var(--btn-sh),inset 0 1px 0 var(--btn-hi);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.cl:active{transform:translateY(2px);box-shadow:0 1px 0 var(--btn-edge)}
+.rt{list-style:none;margin:12px 0;padding:0;font-size:17px}
+.rt li{display:flex;gap:14px;align-items:center;line-height:1.72}
+.rt li::before{content:"";width:12px;height:12px;border:3px solid var(--c);border-radius:50%;flex:none}
+.rt .t{width:3.2em;font-weight:600;flex:none}
+.rt .z{color:var(--sub);font-size:14px;line-height:1.35}
+.rt .z::before{border:0;width:12px;height:22px;border-radius:0;background:linear-gradient(90deg,transparent 4px,var(--c) 4px 8px,transparent 8px);opacity:.45}
+.dt{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.dt td,.dt th{border-bottom:1px solid var(--line);height:30px;font-weight:500}
+.dt td:first-child{text-align:left;padding-left:4px}
+.dt .on{font-weight:700}
+/* Saturday light green column in dialog matrix */
+.dt th.sat-col{background:var(--sat-head);color:var(--sat-ink);font-weight:800}
+.dt td.sat-col{background:var(--sat-soft);color:var(--sat-text)}
+.dt tr.cur-p{background:var(--soft)}
+.dt tr.cur-p td.sat-col{background:var(--sat-chip)}
+</style>
+</head>
+<body>
+<header class="axis">
+  <div class="w">
+    <ol id="axis" aria-label="適用時期"></ol>
+  </div>
+</header>
+
+<main class="w">
+  <div class="top">
+    <div>
+      <div class="title-row">
+        <h1>高鐵新時刻表</h1>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色主題">主題：自動</button>
+      </div>
+      <p id="per"></p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-v="s" aria-pressed="true" type="button">車站別</button>
+      <button data-v="t" aria-pressed="false" type="button">班次別</button>
+      <button data-v="h" aria-pressed="false" type="button">每小時班數</button>
+    </div>
+  </div>
+
+  <!-- View 1: 車站別 -->
+  <section id="vs">
+    <div class="st" id="st"></div>
+    <div class="ctl">
+      <div class="seg dir-seg" id="dir">
+        <button data-v="S" aria-pressed="true" type="button">南下</button>
+        <button data-v="N" aria-pressed="false" type="button">北上</button>
+      </div>
+      <div class="seg" id="day"></div>
+    </div>
+    <div class="board wk" id="board"></div>
+    <div class="key" data-key></div>
+    <p style="font-size:14px;color:var(--sub)">分鐘下方：車次與終點（中＝台中、北＝台北，未標示為左營或南港）。雙底線＝停站特例。點分鐘看全程。</p>
+    <div class="sp" id="sp"></div>
+  </section>
+
+  <!-- View 2: 班次別 -->
+  <section id="vt" hidden>
+    <div class="ctl">
+      <div class="seg dir-seg" id="dir2">
+        <button data-v="S" aria-pressed="true" type="button">南下</button>
+        <button data-v="N" aria-pressed="false" type="button">北上</button>
+      </div>
+      <div class="seg" id="day2"></div>
+      <select id="typ" aria-label="車種">
+        <option value="">全部車種</option>
+        <option value="0">0　超級直達</option>
+        <option value="1">1　直達</option>
+        <option value="2">2　直達＋台南</option>
+        <option value="3">3　彰雲嘉</option>
+        <option value="5">5　南港–台中</option>
+        <option value="6">6　新竹・嘉義</option>
+        <option value="8">8　各站停車</option>
+        <option value="9">9　台中–左營</option>
+      </select>
+      <input id="q" inputmode="numeric" placeholder="車次，例 805" aria-label="搜尋車次">
+    </div>
+    <div class="scroll n" id="tt" tabindex="0"></div>
+    <div class="key" data-key></div>
+    <p style="font-size:14px;color:var(--sub);padding-bottom:36px">レ＝通過，·＝不在行駛區間。「適用」為此車次在六個時期中出現的範圍；點車次可看各期行駛日。</p>
+  </section>
+
+  <!-- View 3: 每小時班數 -->
+  <section id="vh" hidden>
+    <div class="ctl">
+      <div class="seg dir-seg" id="dir3">
+        <button data-v="S" aria-pressed="true" type="button">南下</button>
+        <button data-v="N" aria-pressed="false" type="button">北上</button>
+      </div>
+      <div class="seg" id="day3"></div>
+    </div>
+    <div class="hs">
+      <table class="hm n" id="hm"></table>
+    </div>
+    <p style="font-size:14px;color:var(--sub);margin-top:6px">單一方向、各站每小時發車班數，不含終點到站。</p>
+    <h2>白天基本型態</h2>
+    <p style="font-size:15px;color:var(--sub)">10–15 時，每日行駛的車每小時固定在這幾分發車；右側為此時段含加班車的每小時班數。</p>
+    <div class="pat" id="pat"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    離線時刻表資料整理自台灣高鐵新世代時刻表（2027–2028，非官方 App）。實際時刻與班次以開放預售前正式公布的班表為準。每站只列一個時刻，終點站為到站時刻。
+  </div>
+</footer>
+
+<dialog id="dlg"></dialog>
+
+<script>
+(function(){
+"use strict";
+
+const DATA = {"S":[{"n":"983","st":0,"t":9,"sp":"全期","m":[127,127,127,127,127,127],"tm":["","","","","","","6:25","6:37","6:47","6:59","7:17","7:30"],"x":""},{"n":"205","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["","6:30","6:38","-","-","-","7:20","-","-","7:45","8:03","8:15"],"x":"台北始發，加停嘉義"},{"n":"805","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["6:15","6:26","6:34","6:49","7:02","7:13","7:32","7:45","7:56","8:10","8:28","8:40"],"x":""},{"n":"1105","st":1,"t":1,"sp":"全期","m":[33,39,47,47,63,63],"tm":["6:35","6:46","6:54","-","-","-","7:35","-","-","-","-","8:20"],"x":""},{"n":"607","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["6:40","6:51","7:00","7:15","7:27","-","7:53","-","-","8:19","8:38","8:50"],"x":""},{"n":"1609","st":0,"t":6,"sp":"28/5起","m":[0,0,0,0,7,15],"tm":["6:50","7:01","7:10","7:25","7:37","-","8:03","-","-","8:29","8:48","9:00"],"x":""},{"n":"809","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:00","7:10","7:18","7:32","7:48","8:00","8:18","8:35","8:45","8:58","9:18","9:30"],"x":""},{"n":"111","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:30","7:40","7:49","-","-","-","8:30","-","-","-","-","9:15"],"x":""},{"n":"1009","st":1,"t":0,"sp":"28/5起","m":[0,0,0,0,15,31],"tm":["7:40","7:50","7:58","-","-","-","-","-","-","-","9:12","9:25"],"x":""},{"n":"1509","st":0,"t":5,"sp":"全期","m":[63,63,63,63,63,63],"tm":["7:15","7:26","7:37","7:53","8:07","8:18","8:34","","","","",""],"x":""},{"n":"611","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:25","7:36","7:45","8:00","8:15","-","8:42","-","-","9:05","9:23","9:35"],"x":""},{"n":"1309","st":0,"t":3,"sp":"全期","m":[96,127,127,127,127,127],"tm":["7:45","7:56","-","8:16","-","-","8:48","8:59","9:10","9:21","9:40","9:55"],"x":""},{"n":"1361","st":0,"t":3,"sp":"27/3–27/6","m":[31,0,0,0,0,0],"tm":["7:40","7:50","-","8:10","8:21","-","8:48","8:59","9:10","9:21","9:40","9:55"],"x":"加停新竹"},{"n":"211","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:55","8:05","8:13","-","-","-","8:54","-","-","-","9:32","9:45"],"x":""},{"n":"1613","st":0,"t":6,"sp":"全期","m":[96,127,127,127,127,127],"tm":["7:50","8:01","8:09","8:24","8:36","-","9:01","-","-","9:27","9:46","10:00"],"x":""},{"n":"1373","st":1,"t":3,"sp":"28/9起","m":[0,0,0,0,0,32],"tm":["8:05","8:16","-","8:39","-","-","9:11","-","9:27","9:38","-","10:05"],"x":"不停彰化・台南"},{"n":"813","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["8:00","8:10","8:18","8:32","8:48","9:00","9:18","9:35","9:45","9:58","10:18","10:30"],"x":""},{"n":"213","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["8:30","8:40","8:49","-","-","-","9:30","-","-","-","10:07","10:20"],"x":""},{"n":"1011","st":1,"t":0,"sp":"28/1起","m":[0,0,0,32,32,32],"tm":["8:40","8:50","8:58","-","-","-","-","-","-","-","10:12","10:25"],"x":""},{"n":"1513","st":0,"t":5,"sp":"全期","m":[104,104,104,104,104,104],"tm":["8:15","8:26","8:37","8:53","9:07","9:18","9:34","","","","",""],"x":""},{"n":"3513","st":0,"t":5,"sp":"27/7起","m":[0,23,23,23,23,23],"tm":["8:15","8:26","8:37","8:53","9:07","-","9:34","","","","",""],"x":"不停苗栗"},{"n":"615","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["8:25","8:36","8:45","9:00","9:15","-","9:42","-","-","10:05","10:23","10:35"],"x":""},{"n":"1311","st":0,"t":3,"sp":"全期","m":[62,62,62,62,62,62],"tm":["8:45","8:56","-","9:16","-","-","9:48","9:59","10:10","10:21","10:40","10:55"],"x":""},{"n":"1215","st":1,"t":2,"sp":"全期","m":[33,33,33,33,41,41],"tm":["8:55","9:05","9:13","-","-","-","9:54","-","-","-","10:32","10:45"],"x":""},{"n":"617","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["8:50","9:01","9:09","9:24","9:36","-","10:01","-","-","10:27","10:46","11:00"],"x":""},{"n":"1375","st":1,"t":3,"sp":"28/5起","m":[0,0,0,0,32,32],"tm":["9:05","9:16","-","9:39","-","-","10:11","-","10:27","10:38","-","11:05"],"x":"不停彰化・台南"},{"n":"817","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["9:00","9:10","9:18","9:32","9:48","10:00","10:18","10:35","10:45","10:58","11:18","11:30"],"x":""},{"n":"119","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["9:30","9:40","9:49","-","-","-","10:30","-","-","-","-","11:15"],"x":""},{"n":"1013","st":1,"t":0,"sp":"27/9起","m":[0,0,32,32,32,32],"tm":["9:40","9:50","9:58","-","-","-","-","-","-","-","11:12","11:25"],"x":""},{"n":"1517","st":0,"t":5,"sp":"全期","m":[32,32,32,32,32,32],"tm":["9:15","9:26","9:37","9:53","10:07","10:18","10:34","","","","",""],"x":""},{"n":"3517","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,25,25],"tm":["9:15","9:26","9:37","9:53","10:07","-","10:34","","","","",""],"x":"不停苗栗"},{"n":"619","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["9:25","9:36","9:45","10:00","10:15","-","10:42","-","-","11:05","11:23","11:35"],"x":""},{"n":"1313","st":0,"t":3,"sp":"全期","m":[56,56,56,56,56,56],"tm":["9:45","9:56","-","10:16","-","-","10:48","10:59","11:10","11:21","11:40","11:55"],"x":""},{"n":"1219","st":1,"t":2,"sp":"全期","m":[97,97,97,103,103,103],"tm":["9:55","10:05","10:13","-","-","-","10:54","-","-","-","11:32","11:45"],"x":""},{"n":"621","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["9:50","10:01","10:09","10:24","10:36","-","11:01","-","-","11:27","11:46","12:00"],"x":""},{"n":"821","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["10:00","10:10","10:18","10:32","10:48","11:00","11:18","11:35","11:45","11:58","12:18","12:30"],"x":""},{"n":"123","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["10:30","10:40","10:49","-","-","-","11:30","-","-","-","-","12:15"],"x":""},{"n":"1521","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,15,15],"tm":["10:15","10:26","10:37","10:53","11:07","11:18","11:34","","","","",""],"x":""},{"n":"3521","st":0,"t":5,"sp":"27/7起","m":[0,32,32,32,32,32],"tm":["10:15","10:26","10:37","10:53","11:07","-","11:34","","","","",""],"x":"不停苗栗"},{"n":"623","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["10:25","10:36","10:45","11:00","11:15","-","11:42","-","-","12:05","12:23","12:35"],"x":""},{"n":"1315","st":0,"t":3,"sp":"全期","m":[1,1,1,47,47,47],"tm":["10:45","10:56","-","11:16","-","-","11:48","11:59","12:10","12:21","12:40","12:55"],"x":""},{"n":"1223","st":1,"t":2,"sp":"全期","m":[48,48,48,48,112,112],"tm":["10:55","11:05","11:13","-","-","-","11:54","-","-","-","12:32","12:45"],"x":""},{"n":"625","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["10:50","11:01","11:09","11:24","11:36","-","12:01","-","-","12:27","12:46","13:00"],"x":""},{"n":"825","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["11:00","11:10","11:18","11:32","11:48","12:00","12:18","12:35","12:45","12:58","13:18","13:30"],"x":""},{"n":"127","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["11:30","11:40","11:49","-","-","-","12:30","-","-","-","-","13:15"],"x":""},{"n":"3525","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,47,47],"tm":["11:15","11:26","11:37","11:53","12:07","-","12:34","","","","",""],"x":"不停苗栗"},{"n":"627","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["11:25","11:36","11:45","12:00","12:15","-","12:42","-","-","13:05","13:23","13:35"],"x":""},{"n":"1317","st":0,"t":3,"sp":"全期","m":[32,32,32,32,32,32],"tm":["11:45","11:56","-","12:16","-","-","12:48","12:59","13:10","13:21","13:40","13:55"],"x":""},{"n":"1227","st":1,"t":2,"sp":"28/5起","m":[0,0,0,0,112,112],"tm":["11:55","12:05","12:13","-","-","-","12:54","-","-","-","13:32","13:45"],"x":""},{"n":"629","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["11:50","12:01","12:09","12:24","12:36","-","13:01","-","-","13:27","13:46","14:00"],"x":""},{"n":"829","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["12:00","12:10","12:18","12:32","12:48","13:00","13:18","13:35","13:45","13:58","14:18","14:30"],"x":""},{"n":"131","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["12:30","12:40","12:49","-","-","-","13:30","-","-","-","-","14:15"],"x":""},{"n":"3529","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,47,47],"tm":["12:15","12:26","12:37","12:53","13:07","-","13:34","","","","",""],"x":"不停苗栗"},{"n":"631","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["12:25","12:36","12:45","13:00","13:15","-","13:42","-","-","14:05","14:23","14:35"],"x":""},{"n":"1231","st":1,"t":2,"sp":"全期","m":[32,32,32,32,112,112],"tm":["12:55","13:05","13:13","-","-","-","13:54","-","-","-","14:32","14:45"],"x":""},{"n":"633","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["12:50","13:01","13:09","13:24","13:36","-","14:01","-","-","14:27","14:46","15:00"],"x":""},{"n":"833","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["13:00","13:10","13:18","13:32","13:48","14:00","14:18","14:35","14:45","14:58","15:18","15:30"],"x":""},{"n":"135","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["13:30","13:40","13:49","-","-","-","14:30","-","-","-","-","15:15"],"x":""},{"n":"3533","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,32,48],"tm":["13:15","13:26","13:37","13:53","14:07","-","14:34","","","","",""],"x":"不停苗栗"},{"n":"635","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["13:25","13:36","13:45","14:00","14:15","-","14:42","-","-","15:05","15:23","15:35"],"x":""},{"n":"1321","st":0,"t":3,"sp":"全期","m":[32,48,48,48,48,48],"tm":["13:45","13:56","-","14:16","-","-","14:48","14:59","15:10","15:21","15:40","15:55"],"x":""},{"n":"1235","st":1,"t":2,"sp":"全期","m":[80,80,80,80,89,89],"tm":["13:55","14:05","14:13","-","-","-","14:54","-","-","-","15:32","15:45"],"x":""},{"n":"637","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["13:50","14:01","14:09","14:24","14:36","-","15:01","-","-","15:27","15:46","16:00"],"x":""},{"n":"837","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["14:00","14:10","14:18","14:32","14:48","15:00","15:18","15:35","15:45","15:58","16:18","16:30"],"x":""},{"n":"139","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["14:30","14:40","14:49","-","-","-","15:30","-","-","-","-","16:15"],"x":""},{"n":"1023","st":1,"t":0,"sp":"28/5起","m":[0,0,0,0,64,64],"tm":["14:40","14:50","14:58","-","-","-","-","-","-","-","16:12","16:25"],"x":""},{"n":"1537","st":0,"t":5,"sp":"全期","m":[80,80,80,80,80,80],"tm":["14:15","14:26","14:37","14:53","15:07","15:18","15:34","","","","",""],"x":""},{"n":"639","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["14:25","14:36","14:45","15:00","15:15","-","15:42","-","-","16:05","16:23","16:35"],"x":""},{"n":"1323","st":0,"t":3,"sp":"27/7起","m":[0,64,64,64,64,80],"tm":["14:45","14:56","-","15:16","-","-","15:48","15:59","16:10","16:21","16:40","16:55"],"x":""},{"n":"1239","st":1,"t":2,"sp":"全期","m":[112,120,120,120,127,127],"tm":["14:55","15:05","15:13","-","-","-","15:54","-","-","-","16:32","16:45"],"x":""},{"n":"641","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["14:50","15:01","15:09","15:24","15:36","-","16:01","-","-","16:27","16:46","17:00"],"x":""},{"n":"1387","st":1,"t":3,"sp":"27/9起","m":[0,0,64,64,64,64],"tm":["15:05","15:16","-","15:39","-","-","16:11","-","16:27","16:38","-","17:05"],"x":"不停彰化・台南"},{"n":"841","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["15:00","15:10","15:18","15:32","15:48","16:00","16:18","16:35","16:45","16:58","17:18","17:30"],"x":""},{"n":"143","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["15:30","15:40","15:49","-","-","-","16:30","-","-","-","-","17:15"],"x":""},{"n":"1025","st":1,"t":0,"sp":"28/9起","m":[0,0,0,0,0,16],"tm":["15:40","15:50","15:58","-","-","-","-","-","-","-","17:12","17:25"],"x":""},{"n":"1541","st":0,"t":5,"sp":"全期","m":[80,80,80,80,80,80],"tm":["15:15","15:26","15:37","15:53","16:07","16:18","16:34","","","","",""],"x":""},{"n":"3541","st":0,"t":5,"sp":"27/9起","m":[0,0,7,15,47,47],"tm":["15:15","15:26","15:37","15:53","16:07","-","16:34","","","","",""],"x":"不停苗栗"},{"n":"643","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["15:25","15:36","15:45","16:00","16:15","-","16:42","-","-","17:05","17:23","17:35"],"x":""},{"n":"1325","st":0,"t":3,"sp":"全期","m":[47,47,47,63,63,127],"tm":["15:45","15:56","-","16:16","-","-","16:48","16:59","17:10","17:21","17:40","17:55"],"x":""},{"n":"1243","st":1,"t":2,"sp":"全期","m":[80,88,88,88,95,95],"tm":["15:55","16:05","16:13","-","-","-","16:54","-","-","-","17:32","17:45"],"x":""},{"n":"1543","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,64,64],"tm":["15:35","15:46","15:54","16:09","16:25","16:39","16:56","","","","",""],"x":""},{"n":"645","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["15:50","16:01","16:09","16:24","16:36","-","17:01","-","-","17:27","17:46","18:00"],"x":""},{"n":"845","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["16:00","16:10","16:18","16:32","16:48","17:00","17:18","17:35","17:45","17:58","18:18","18:30"],"x":""},{"n":"147","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["16:30","16:40","16:49","-","-","-","17:30","-","-","-","-","18:15"],"x":""},{"n":"1027","st":1,"t":0,"sp":"28/1起","m":[0,0,0,16,80,80],"tm":["16:40","16:50","16:58","-","-","-","-","-","-","-","18:12","18:25"],"x":""},{"n":"1545","st":0,"t":5,"sp":"全期","m":[80,80,80,80,80,80],"tm":["16:15","16:26","16:37","16:53","17:07","17:18","17:34","","","","",""],"x":""},{"n":"3545","st":0,"t":5,"sp":"27/7起","m":[0,8,8,8,9,15],"tm":["16:15","16:26","16:37","16:53","17:07","-","17:34","","","","",""],"x":"不停苗栗"},{"n":"647","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["16:25","16:36","16:45","17:00","17:15","-","17:42","-","-","18:05","18:23","18:35"],"x":""},{"n":"1327","st":0,"t":3,"sp":"全期","m":[64,64,72,72,78,78],"tm":["16:45","16:56","-","17:16","-","-","17:48","17:59","18:10","18:21","18:40","18:55"],"x":""},{"n":"1247","st":1,"t":2,"sp":"全期","m":[95,95,95,95,127,127],"tm":["16:55","17:05","17:13","-","-","-","17:54","-","-","-","18:32","18:45"],"x":""},{"n":"1547","st":0,"t":5,"sp":"27/9起","m":[0,0,16,16,16,16],"tm":["16:35","16:46","16:54","17:09","17:25","17:39","17:56","","","","",""],"x":""},{"n":"649","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["16:50","17:01","17:09","17:24","17:36","-","18:01","-","-","18:27","18:46","19:00"],"x":""},{"n":"849","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["17:00","17:10","17:18","17:32","17:48","18:00","18:18","18:35","18:45","18:58","19:18","19:30"],"x":""},{"n":"151","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["17:30","17:40","17:49","-","-","-","18:30","-","-","-","-","19:15"],"x":""},{"n":"1029","st":1,"t":0,"sp":"27/9起","m":[0,0,24,88,88,88],"tm":["17:40","17:50","17:58","-","-","-","-","-","-","-","19:12","19:25"],"x":""},{"n":"1549","st":0,"t":5,"sp":"全期","m":[80,80,80,80,80,80],"tm":["17:15","17:26","17:37","17:53","18:07","18:18","18:34","","","","",""],"x":""},{"n":"3549","st":0,"t":5,"sp":"27/7起","m":[0,8,15,15,15,15],"tm":["17:15","17:26","17:37","17:53","18:07","-","18:34","","","","",""],"x":"不停苗栗"},{"n":"651","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["17:25","17:36","17:45","18:00","18:15","-","18:42","-","-","19:05","19:23","19:35"],"x":""},{"n":"1329","st":0,"t":3,"sp":"全期","m":[64,64,64,64,72,88],"tm":["17:45","17:56","-","18:16","-","-","18:48","18:59","19:10","19:21","19:40","19:55"],"x":""},{"n":"1251","st":1,"t":2,"sp":"全期","m":[88,88,88,88,126,126],"tm":["17:55","18:05","18:13","-","-","-","18:54","-","-","-","19:32","19:45"],"x":""},{"n":"1551","st":0,"t":5,"sp":"全期","m":[31,31,31,31,31,31],"tm":["17:35","17:46","17:54","18:09","18:25","18:39","18:56","","","","",""],"x":""},{"n":"653","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["17:50","18:01","18:09","18:24","18:36","-","19:01","-","-","19:27","19:46","20:00"],"x":""},{"n":"853","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["18:00","18:10","18:18","18:32","18:48","19:00","19:18","19:35","19:45","19:58","20:18","20:30"],"x":""},{"n":"1593","st":0,"t":5,"sp":"27/7起","m":[0,16,16,16,16,16],"tm":["18:05","18:16","18:24","18:40","18:54","19:07","19:24","","","","",""],"x":""},{"n":"155","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["18:30","18:40","18:49","-","-","-","19:30","-","-","-","-","20:15"],"x":""},{"n":"1031","st":1,"t":0,"sp":"28/5起","m":[0,0,0,0,24,24],"tm":["18:40","18:50","18:58","-","-","-","-","-","-","-","20:12","20:25"],"x":""},{"n":"1553","st":0,"t":5,"sp":"全期","m":[95,95,95,95,95,95],"tm":["18:15","18:26","18:37","18:53","19:07","19:18","19:34","","","","",""],"x":""},{"n":"3553","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,32,32],"tm":["18:15","18:26","18:37","18:53","19:07","-","19:34","","","","",""],"x":"不停苗栗"},{"n":"655","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["18:25","18:36","18:45","19:00","19:15","-","19:42","-","-","20:05","20:23","20:35"],"x":""},{"n":"1331","st":0,"t":3,"sp":"全期","m":[16,80,88,88,94,94],"tm":["18:45","18:56","-","19:16","-","-","19:48","19:59","20:10","20:21","20:40","20:55"],"x":""},{"n":"255","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["18:55","19:05","19:13","-","-","-","19:54","-","-","-","20:32","20:45"],"x":""},{"n":"1555","st":0,"t":5,"sp":"全期","m":[15,31,31,95,95,95],"tm":["18:35","18:46","18:54","19:09","19:25","19:39","19:56","","","","",""],"x":""},{"n":"657","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["18:50","19:01","19:09","19:24","19:36","-","20:01","-","-","20:27","20:46","21:00"],"x":""},{"n":"1395","st":1,"t":3,"sp":"28/9起","m":[0,0,0,0,0,64],"tm":["19:05","19:16","-","19:39","-","-","20:11","-","20:27","20:38","-","21:05"],"x":"不停彰化・台南"},{"n":"857","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["19:00","19:10","19:18","19:32","19:48","20:00","20:18","20:35","20:45","20:58","21:18","21:30"],"x":""},{"n":"159","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["19:30","19:40","19:49","-","-","-","20:30","-","-","-","-","21:15"],"x":""},{"n":"1033","st":1,"t":0,"sp":"28/5起","m":[0,0,0,0,80,80],"tm":["19:40","19:50","19:58","-","-","-","-","-","-","-","21:12","21:25"],"x":""},{"n":"1557","st":0,"t":5,"sp":"全期","m":[80,80,80,80,80,80],"tm":["19:15","19:26","19:37","19:53","20:07","20:18","20:34","","","","",""],"x":""},{"n":"3557","st":0,"t":5,"sp":"27/9起","m":[0,0,15,15,15,15],"tm":["19:15","19:26","19:37","19:53","20:07","-","20:34","","","","",""],"x":"不停苗栗"},{"n":"659","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["19:25","19:36","19:45","20:00","20:15","-","20:42","-","-","21:05","21:23","21:35"],"x":""},{"n":"1333","st":0,"t":3,"sp":"全期","m":[64,64,64,64,64,64],"tm":["19:45","19:56","-","20:16","-","-","20:48","20:59","21:10","21:21","21:40","21:55"],"x":""},{"n":"1259","st":1,"t":2,"sp":"全期","m":[80,80,80,80,112,112],"tm":["19:55","20:05","20:13","-","-","-","20:54","-","-","-","21:32","21:45"],"x":""},{"n":"1559","st":0,"t":5,"sp":"27/7起","m":[0,16,16,16,16,16],"tm":["19:35","19:46","19:54","20:09","20:25","20:39","20:56","","","","",""],"x":""},{"n":"661","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["19:50","20:01","20:09","20:24","20:36","-","21:01","-","-","21:27","21:46","22:00"],"x":""},{"n":"1397","st":1,"t":3,"sp":"28/9起","m":[0,0,0,0,0,64],"tm":["20:05","20:16","-","20:39","-","-","21:11","-","21:27","21:38","-","22:05"],"x":"不停彰化・台南"},{"n":"861","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["20:00","20:10","20:18","20:32","20:48","21:00","21:18","21:35","21:45","21:58","22:18","22:30"],"x":""},{"n":"163","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["20:30","20:40","20:49","-","-","-","21:30","-","-","-","-","22:15"],"x":""},{"n":"1035","st":1,"t":0,"sp":"28/1起","m":[0,0,0,64,64,64],"tm":["20:40","20:50","20:58","-","-","-","-","-","-","-","22:12","22:25"],"x":""},{"n":"1561","st":0,"t":5,"sp":"全期","m":[80,80,80,80,80,80],"tm":["20:15","20:26","20:37","20:53","21:07","21:18","21:34","","","","",""],"x":""},{"n":"663","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["20:25","20:36","20:45","21:00","21:15","-","21:42","-","-","22:05","22:23","22:35"],"x":""},{"n":"1335","st":0,"t":3,"sp":"全期","m":[64,64,80,80,80,80],"tm":["20:45","20:56","-","21:16","-","-","21:48","21:59","22:10","22:21","22:40","22:55"],"x":""},{"n":"1263","st":1,"t":2,"sp":"全期","m":[80,80,80,80,120,120],"tm":["20:55","21:05","21:13","-","-","-","21:54","-","-","-","22:32","22:45"],"x":""},{"n":"1563","st":0,"t":5,"sp":"28/1起","m":[0,0,0,16,16,16],"tm":["20:35","20:46","20:54","21:09","21:25","21:39","21:56","","","","",""],"x":""},{"n":"665","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["20:50","21:01","21:09","21:24","21:36","-","22:01","-","-","22:27","22:46","23:00"],"x":""},{"n":"865","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["21:00","21:11","21:19","21:34","21:47","21:58","22:17","22:30","22:41","22:55","23:13","23:25"],"x":""},{"n":"279","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["21:20","21:31","21:39","-","-","-","22:20","-","-","-","22:58","23:10"],"x":""},{"n":"1667","st":0,"t":6,"sp":"全期","m":[16,80,80,80,80,80],"tm":["21:10","21:21","21:29","21:43","21:56","-","22:25","-","-","22:50","23:07","23:20"],"x":""},{"n":"3565","st":0,"t":5,"sp":"28/9起","m":[0,0,0,0,0,16],"tm":["21:15","21:26","21:34","21:50","22:02","-","22:30","","","","",""],"x":"不停苗栗"},{"n":"1281","st":1,"t":2,"sp":"全期","m":[16,16,16,16,16,16],"tm":["21:35","21:46","21:54","-","-","-","22:36","-","-","23:01","23:18","23:30"],"x":"加停嘉義"},{"n":"669","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["21:30","21:41","21:50","22:05","22:17","-","22:43","-","-","23:09","23:28","23:40"],"x":""},{"n":"339","st":0,"t":3,"sp":"全期","m":[127,127,127,127,127,127],"tm":["21:45","21:56","-","22:15","-","-","22:49","23:01","23:12","23:24","23:42","23:55"],"x":""},{"n":"1039","st":1,"t":0,"sp":"全期","m":[31,31,31,31,31,31],"tm":["22:00","22:10","22:18","-","-","-","-","-","-","-","23:33","23:45"],"x":""},{"n":"287","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["22:05","22:15","-","22:35","-","-","23:07","-","-","23:30","23:48","23:59"],"x":"加停桃園・嘉義，不停板橋"},{"n":"1567","st":0,"t":5,"sp":"全期","m":[112,112,112,127,127,127],"tm":["21:55","22:05","22:14","22:28","22:39","22:52","23:10","","","","",""],"x":""},{"n":"569","st":0,"t":5,"sp":"全期","m":[127,127,127,127,127,127],"tm":["22:15","22:26","22:35","22:49","23:00","23:12","23:30","","","","",""],"x":""},{"n":"3571","st":0,"t":5,"sp":"全期","m":[112,112,112,112,112,112],"tm":["22:30","22:41","22:49","23:03","23:14","-","23:42","","","","",""],"x":"不停苗栗"},{"n":"573","st":0,"t":5,"sp":"全期","m":[127,127,127,127,127,127],"tm":["22:50","23:00","23:08","23:21","23:32","23:43","23:59","","","","",""],"x":""}],"N":[{"n":"504","st":0,"t":5,"sp":"全期","m":[127,127,127,127,127,127],"tm":["","","","","","6:05","6:24","6:37","6:50","7:02","7:12","7:20"],"x":""},{"n":"1508","st":0,"t":5,"sp":"全期","m":[31,31,31,31,31,31],"tm":["","","","","","6:28","6:48","7:01","7:14","7:26","7:36","7:45"],"x":""},{"n":"1004","st":1,"t":0,"sp":"28/5起","m":[0,0,0,0,1,1],"tm":["5:45","5:57","-","-","-","-","-","-","-","7:12","7:22","7:30"],"x":""},{"n":"1510","st":0,"t":5,"sp":"27/7起","m":[0,31,31,31,31,31],"tm":["","","","","","6:38","6:56","7:08","7:21","7:33","7:42","7:50"],"x":""},{"n":"512","st":0,"t":5,"sp":"全期","m":[127,127,127,127,127,127],"tm":["","","","","","6:52","7:12","7:25","7:38","7:50","8:01","8:10"],"x":""},{"n":"302","st":0,"t":3,"sp":"全期","m":[127,127,127,127,127,127],"tm":["5:50","6:03","6:21","6:34","6:44","6:56","-","-","7:29","-","7:48","7:55"],"x":""},{"n":"1516","st":0,"t":5,"sp":"全期","m":[63,63,63,63,63,63],"tm":["","","","","","7:12","7:31","7:45","7:58","8:10","8:21","8:30"],"x":""},{"n":"1204","st":1,"t":2,"sp":"全期","m":[31,31,31,31,31,31],"tm":["6:25","6:38","6:57","-","-","7:21","-","-","-","-","8:07","8:15"],"x":"加停嘉義，不停板橋"},{"n":"804","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["6:15","6:29","6:48","7:00","7:13","7:25","7:45","7:57","8:10","8:22","8:32","8:40"],"x":""},{"n":"1606","st":0,"t":6,"sp":"全期","m":[31,31,31,31,31,31],"tm":["6:40","6:53","7:11","-","-","7:36","-","8:04","8:17","8:30","8:41","8:50"],"x":""},{"n":"206","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["6:55","7:07","-","-","-","7:45","-","-","-","8:26","8:36","8:45"],"x":""},{"n":"1306","st":0,"t":3,"sp":"全期","m":[63,63,63,63,63,63],"tm":["6:45","6:58","7:17","7:31","7:40","7:52","-","-","8:25","-","8:46","8:55"],"x":""},{"n":"608","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:00","7:13","7:31","-","-","7:56","-","8:24","8:37","8:50","9:01","9:10"],"x":""},{"n":"1518","st":0,"t":5,"sp":"28/1起","m":[0,0,0,31,31,31],"tm":["","","","","","8:01","8:22","8:36","8:52","9:05","9:16","9:25"],"x":""},{"n":"208","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:15","7:28","-","-","-","8:05","-","-","-","8:46","8:56","9:05"],"x":""},{"n":"308","st":0,"t":3,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:05","7:18","7:37","7:51","8:01","8:12","-","-","8:45","-","9:06","9:15"],"x":""},{"n":"520","st":0,"t":5,"sp":"全期","m":[127,127,127,127,127,127],"tm":["","","","","","8:17","8:39","8:55","9:09","9:21","9:32","9:40"],"x":""},{"n":"610","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:25","7:37","7:56","-","-","8:23","-","8:48","9:02","9:15","9:26","9:35"],"x":""},{"n":"1010","st":1,"t":0,"sp":"27/9起","m":[0,0,63,63,63,63],"tm":["7:35","7:48","-","-","-","-","-","-","-","9:01","9:11","9:20"],"x":""},{"n":"108","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:45","-","-","-","-","8:31","-","-","-","9:11","9:21","9:30"],"x":""},{"n":"810","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["7:30","7:43","8:04","8:17","8:33","8:45","9:05","9:17","9:30","9:42","9:52","10:00"],"x":""},{"n":"1370","st":1,"t":3,"sp":"27/9起","m":[0,0,31,31,31,31],"tm":["7:50","-","8:21","8:32","-","8:49","-","-","9:23","-","9:42","9:50"],"x":"不停彰化・台南"},{"n":"612","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["8:00","8:13","8:31","-","-","8:56","-","9:24","9:37","9:50","10:01","10:10"],"x":""},{"n":"1212","st":1,"t":2,"sp":"全期","m":[96,96,96,96,105,111],"tm":["8:15","8:28","-","-","-","9:05","-","-","-","9:46","9:56","10:05"],"x":""},{"n":"1310","st":0,"t":3,"sp":"28/5起","m":[0,0,0,0,32,32],"tm":["8:05","8:18","8:37","8:51","9:01","9:12","-","-","9:45","-","10:06","10:15"],"x":""},{"n":"1524","st":0,"t":5,"sp":"27/7起","m":[0,32,96,96,96,96],"tm":["","","","","","9:17","9:39","9:55","10:09","10:21","10:32","10:40"],"x":""},{"n":"614","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["8:25","8:37","8:56","-","-","9:23","-","9:48","10:02","10:15","10:26","10:35"],"x":""},{"n":"1012","st":1,"t":0,"sp":"28/9起","m":[0,0,0,0,0,1],"tm":["8:35","8:48","-","-","-","-","-","-","-","10:01","10:11","10:20"],"x":""},{"n":"1214","st":1,"t":2,"sp":"全期","m":[121,121,121,121,127,127],"tm":["8:40","8:54","-","-","-","9:31","-","-","-","10:11","10:21","10:30"],"x":""},{"n":"814","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["8:30","8:43","9:04","9:17","9:33","9:45","10:05","10:17","10:30","10:42","10:52","11:00"],"x":""},{"n":"1372","st":1,"t":3,"sp":"28/1起","m":[0,0,0,31,31,31],"tm":["8:50","-","9:21","9:32","-","9:49","-","-","10:23","-","10:42","10:50"],"x":"不停彰化・台南"},{"n":"616","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["9:00","9:13","9:31","-","-","9:56","-","10:24","10:37","10:50","11:01","11:10"],"x":""},{"n":"1216","st":1,"t":2,"sp":"全期","m":[96,96,104,104,104,126],"tm":["9:15","9:28","-","-","-","10:05","-","-","-","10:46","10:56","11:05"],"x":""},{"n":"1312","st":0,"t":3,"sp":"27/9起","m":[0,0,32,32,32,32],"tm":["9:05","9:18","9:37","9:51","10:01","10:12","-","-","10:45","-","11:06","11:15"],"x":""},{"n":"1528","st":0,"t":5,"sp":"全期","m":[32,32,32,33,33,33],"tm":["","","","","","10:17","10:39","10:55","11:09","11:21","11:32","11:40"],"x":""},{"n":"618","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["9:25","9:37","9:56","-","-","10:23","-","10:48","11:02","11:15","11:26","11:35"],"x":""},{"n":"1014","st":1,"t":0,"sp":"28/5起","m":[0,0,0,0,32,32],"tm":["9:35","9:48","-","-","-","-","-","-","-","11:01","11:11","11:20"],"x":""},{"n":"116","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["9:45","-","-","-","-","10:31","-","-","-","11:11","11:21","11:30"],"x":""},{"n":"818","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["9:30","9:43","10:04","10:17","10:33","10:45","11:05","11:17","11:30","11:42","11:52","12:00"],"x":""},{"n":"1374","st":1,"t":3,"sp":"28/9起","m":[0,0,0,0,0,32],"tm":["9:50","-","10:21","10:32","-","10:49","-","-","11:23","-","11:42","11:50"],"x":"不停彰化・台南"},{"n":"620","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["10:00","10:13","10:31","-","-","10:56","-","11:24","11:37","11:50","12:01","12:10"],"x":""},{"n":"1220","st":1,"t":2,"sp":"全期","m":[33,49,55,55,119,119],"tm":["10:15","10:28","-","-","-","11:05","-","-","-","11:46","11:56","12:05"],"x":""},{"n":"1314","st":0,"t":3,"sp":"全期","m":[96,97,97,105,105,105],"tm":["10:05","10:18","10:37","10:51","11:01","11:12","-","-","11:45","-","12:06","12:15"],"x":""},{"n":"622","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["10:25","10:37","10:56","-","-","11:23","-","11:48","12:02","12:15","12:26","12:35"],"x":""},{"n":"1016","st":1,"t":0,"sp":"27/7起","m":[0,32,32,32,32,32],"tm":["10:35","10:48","-","-","-","-","-","-","-","12:01","12:11","12:20"],"x":""},{"n":"120","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["10:45","-","-","-","-","11:31","-","-","-","12:11","12:21","12:30"],"x":""},{"n":"822","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["10:30","10:43","11:04","11:17","11:33","11:45","12:05","12:17","12:30","12:42","12:52","13:00"],"x":""},{"n":"1376","st":1,"t":3,"sp":"28/1起","m":[0,0,0,32,32,32],"tm":["10:50","-","11:21","11:32","-","11:49","-","-","12:23","-","12:42","12:50"],"x":"不停彰化・台南"},{"n":"624","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["11:00","11:13","11:31","-","-","11:56","-","12:24","12:37","12:50","13:01","13:10"],"x":""},{"n":"1224","st":1,"t":2,"sp":"27/7起","m":[0,33,33,33,121,121],"tm":["11:15","11:28","-","-","-","12:05","-","-","-","12:46","12:56","13:05"],"x":""},{"n":"1536","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,64,64],"tm":["","","","","","12:17","12:39","12:55","13:09","13:21","13:32","13:40"],"x":""},{"n":"1626","st":0,"t":6,"sp":"全期","m":[121,127,127,127,127,127],"tm":["11:25","11:37","11:56","-","-","12:23","-","12:48","13:02","13:15","13:26","13:35"],"x":""},{"n":"124","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["11:45","-","-","-","-","12:31","-","-","-","13:11","13:21","13:30"],"x":""},{"n":"826","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["11:30","11:43","12:04","12:17","12:33","12:45","13:05","13:17","13:30","13:42","13:52","14:00"],"x":""},{"n":"628","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["12:00","12:13","12:31","-","-","12:56","-","13:24","13:37","13:50","14:01","14:10"],"x":""},{"n":"1538","st":0,"t":5,"sp":"27/9起","m":[0,0,64,64,64,64],"tm":["","","","","","13:01","13:22","13:36","13:52","14:05","14:16","14:25"],"x":""},{"n":"1228","st":1,"t":2,"sp":"全期","m":[64,65,65,81,119,119],"tm":["12:15","12:28","-","-","-","13:05","-","-","-","13:46","13:56","14:05"],"x":""},{"n":"1540","st":0,"t":5,"sp":"全期","m":[64,64,64,64,64,64],"tm":["","","","","","13:17","13:39","13:55","14:09","14:21","14:32","14:40"],"x":""},{"n":"630","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["12:25","12:37","12:56","-","-","13:23","-","13:48","14:02","14:15","14:26","14:35"],"x":""},{"n":"3540","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,15,15],"tm":["","","","","","13:27","-","13:55","14:09","14:21","14:32","14:40"],"x":"不停苗栗"},{"n":"128","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["12:45","-","-","-","-","13:31","-","-","-","14:11","14:21","14:30"],"x":""},{"n":"830","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["12:30","12:43","13:04","13:17","13:33","13:45","14:05","14:17","14:30","14:42","14:52","15:00"],"x":""},{"n":"632","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["13:00","13:13","13:31","-","-","13:56","-","14:24","14:37","14:50","15:01","15:10"],"x":""},{"n":"1542","st":0,"t":5,"sp":"28/9起","m":[0,0,0,0,0,64],"tm":["","","","","","14:01","14:22","14:36","14:52","15:05","15:16","15:25"],"x":""},{"n":"1232","st":1,"t":2,"sp":"全期","m":[64,81,81,95,127,127],"tm":["13:15","13:28","-","-","-","14:05","-","-","-","14:46","14:56","15:05"],"x":""},{"n":"1320","st":0,"t":3,"sp":"27/7起","m":[0,64,64,64,64,64],"tm":["13:05","13:18","13:37","13:51","14:01","14:12","-","-","14:45","-","15:06","15:15"],"x":""},{"n":"1544","st":0,"t":5,"sp":"全期","m":[64,64,64,64,64,64],"tm":["","","","","","14:17","14:39","14:55","15:09","15:21","15:32","15:40"],"x":""},{"n":"634","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["13:25","13:37","13:56","-","-","14:23","-","14:48","15:02","15:15","15:26","15:35"],"x":""},{"n":"3544","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,15,15],"tm":["","","","","","14:27","-","14:55","15:09","15:21","15:32","15:40"],"x":"不停苗栗"},{"n":"132","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["13:45","-","-","-","-","14:31","-","-","-","15:11","15:21","15:30"],"x":""},{"n":"834","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["13:30","13:43","14:04","14:17","14:33","14:45","15:05","15:17","15:30","15:42","15:52","16:00"],"x":""},{"n":"636","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["14:00","14:13","14:31","-","-","14:56","-","15:24","15:37","15:50","16:01","16:10"],"x":""},{"n":"1546","st":0,"t":5,"sp":"28/5起","m":[0,0,0,0,64,64],"tm":["","","","","","15:01","15:22","15:36","15:52","16:05","16:16","16:25"],"x":""},{"n":"1236","st":1,"t":2,"sp":"全期","m":[80,89,95,95,127,127],"tm":["14:15","14:28","-","-","-","15:05","-","-","-","15:46","15:56","16:05"],"x":""},{"n":"1322","st":0,"t":3,"sp":"全期","m":[64,64,64,64,95,95],"tm":["14:05","14:18","14:37","14:51","15:01","15:12","-","-","15:45","-","16:06","16:15"],"x":""},{"n":"1548","st":0,"t":5,"sp":"全期","m":[64,81,81,81,95,95],"tm":["","","","","","15:17","15:39","15:55","16:09","16:21","16:32","16:40"],"x":""},{"n":"638","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["14:25","14:37","14:56","-","-","15:23","-","15:48","16:02","16:15","16:26","16:35"],"x":""},{"n":"136","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["14:45","-","-","-","-","15:31","-","-","-","16:11","16:21","16:30"],"x":""},{"n":"838","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["14:30","14:43","15:04","15:17","15:33","15:45","16:05","16:17","16:30","16:42","16:52","17:00"],"x":""},{"n":"640","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["15:00","15:13","15:31","-","-","15:56","-","16:24","16:37","16:50","17:01","17:10"],"x":""},{"n":"1240","st":1,"t":2,"sp":"全期","m":[95,95,95,95,95,95],"tm":["15:15","15:28","-","-","-","16:05","-","-","-","16:46","16:56","17:05"],"x":""},{"n":"1324","st":0,"t":3,"sp":"全期","m":[112,112,113,119,119,119],"tm":["15:05","15:18","15:37","15:51","16:01","16:12","-","-","16:45","-","17:06","17:15"],"x":""},{"n":"1552","st":0,"t":5,"sp":"全期","m":[95,95,95,95,95,95],"tm":["","","","","","16:17","16:39","16:55","17:09","17:21","17:32","17:40"],"x":""},{"n":"642","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["15:25","15:37","15:56","-","-","16:23","-","16:48","17:02","17:15","17:26","17:35"],"x":""},{"n":"1026","st":1,"t":0,"sp":"27/9起","m":[0,0,64,64,80,80],"tm":["15:35","15:48","-","-","-","-","-","-","-","17:01","17:11","17:20"],"x":""},{"n":"140","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["15:45","-","-","-","-","16:31","-","-","-","17:11","17:21","17:30"],"x":""},{"n":"842","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["15:30","15:43","16:04","16:17","16:33","16:45","17:05","17:17","17:30","17:42","17:52","18:00"],"x":""},{"n":"644","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["16:00","16:13","16:31","-","-","16:56","-","17:24","17:37","17:50","18:01","18:10"],"x":""},{"n":"1554","st":0,"t":5,"sp":"28/1起","m":[0,0,0,64,64,64],"tm":["","","","","","17:01","17:22","17:36","17:52","18:05","18:16","18:25"],"x":""},{"n":"244","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["16:15","16:28","-","-","-","17:05","-","-","-","17:46","17:56","18:05"],"x":""},{"n":"1326","st":0,"t":3,"sp":"全期","m":[15,95,95,95,95,95],"tm":["16:05","16:18","16:37","16:51","17:01","17:12","-","-","17:45","-","18:06","18:15"],"x":""},{"n":"1556","st":0,"t":5,"sp":"全期","m":[95,95,95,95,95,95],"tm":["","","","","","17:17","17:39","17:55","18:09","18:21","18:32","18:40"],"x":""},{"n":"646","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["16:25","16:37","16:56","-","-","17:23","-","17:48","18:02","18:15","18:26","18:35"],"x":""},{"n":"1028","st":1,"t":0,"sp":"28/1起","m":[0,0,0,1,31,31],"tm":["16:35","16:48","-","-","-","-","-","-","-","18:01","18:11","18:20"],"x":""},{"n":"144","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["16:45","-","-","-","-","17:31","-","-","-","18:11","18:21","18:30"],"x":""},{"n":"846","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["16:30","16:43","17:04","17:17","17:33","17:45","18:05","18:17","18:30","18:42","18:52","19:00"],"x":""},{"n":"1388","st":1,"t":3,"sp":"28/5起","m":[0,0,0,0,1,65],"tm":["16:50","-","17:21","17:32","-","17:49","-","-","18:23","-","18:42","18:50"],"x":"不停彰化・台南"},{"n":"648","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["17:00","17:13","17:31","-","-","17:56","-","18:24","18:37","18:50","19:01","19:10"],"x":""},{"n":"1558","st":0,"t":5,"sp":"28/9起","m":[0,0,0,0,0,64],"tm":["","","","","","18:01","18:22","18:36","18:52","19:05","19:16","19:25"],"x":""},{"n":"1248","st":1,"t":2,"sp":"全期","m":[95,95,95,95,95,127],"tm":["17:15","17:28","-","-","-","18:05","-","-","-","18:46","18:56","19:05"],"x":""},{"n":"1328","st":0,"t":3,"sp":"全期","m":[64,64,65,81,81,95],"tm":["17:05","17:18","17:37","17:51","18:01","18:12","-","-","18:45","-","19:06","19:15"],"x":""},{"n":"1560","st":0,"t":5,"sp":"全期","m":[88,88,88,88,88,88],"tm":["","","","","","18:17","18:39","18:55","19:09","19:21","19:32","19:40"],"x":""},{"n":"650","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["17:25","17:37","17:56","-","-","18:23","-","18:48","19:02","19:15","19:26","19:35"],"x":""},{"n":"1030","st":1,"t":0,"sp":"28/1起","m":[0,0,0,64,80,80],"tm":["17:35","17:48","-","-","-","-","-","-","-","19:01","19:11","19:20"],"x":""},{"n":"148","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["17:45","-","-","-","-","18:31","-","-","-","19:11","19:21","19:30"],"x":""},{"n":"850","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["17:30","17:43","18:04","18:17","18:33","18:45","19:05","19:17","19:30","19:42","19:52","20:00"],"x":""},{"n":"1390","st":1,"t":3,"sp":"28/5起","m":[0,0,0,0,64,64],"tm":["17:50","-","18:21","18:32","-","18:49","-","-","19:23","-","19:42","19:50"],"x":"不停彰化・台南"},{"n":"652","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["18:00","18:13","18:31","-","-","18:56","-","19:24","19:37","19:50","20:01","20:10"],"x":""},{"n":"1562","st":0,"t":5,"sp":"27/9起","m":[0,0,16,16,16,16],"tm":["","","","","","19:01","19:22","19:36","19:52","20:05","20:16","20:25"],"x":""},{"n":"1252","st":1,"t":2,"sp":"全期","m":[80,80,80,81,119,119],"tm":["18:15","18:28","-","-","-","19:05","-","-","-","19:46","19:56","20:05"],"x":""},{"n":"1330","st":0,"t":3,"sp":"全期","m":[64,64,64,64,64,64],"tm":["18:05","18:18","18:37","18:51","19:01","19:12","-","-","19:45","-","20:06","20:15"],"x":""},{"n":"1564","st":0,"t":5,"sp":"全期","m":[80,80,80,80,80,80],"tm":["","","","","","19:17","19:39","19:55","20:09","20:21","20:32","20:40"],"x":""},{"n":"654","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["18:25","18:37","18:56","-","-","19:23","-","19:48","20:02","20:15","20:26","20:35"],"x":""},{"n":"1032","st":1,"t":0,"sp":"27/9起","m":[0,0,64,64,64,80],"tm":["18:35","18:48","-","-","-","-","-","-","-","20:01","20:11","20:20"],"x":""},{"n":"152","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["18:45","-","-","-","-","19:31","-","-","-","20:11","20:21","20:30"],"x":""},{"n":"854","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["18:30","18:43","19:04","19:17","19:33","19:45","20:05","20:17","20:30","20:42","20:52","21:00"],"x":""},{"n":"1392","st":1,"t":3,"sp":"28/1起","m":[0,0,0,16,80,80],"tm":["18:50","-","19:21","19:32","-","19:49","-","-","20:23","-","20:42","20:50"],"x":"不停彰化・台南"},{"n":"656","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["19:00","19:13","19:31","-","-","19:56","-","20:24","20:37","20:50","21:01","21:10"],"x":""},{"n":"1256","st":1,"t":2,"sp":"全期","m":[80,80,80,80,120,121],"tm":["19:15","19:28","-","-","-","20:05","-","-","-","20:46","20:56","21:05"],"x":""},{"n":"1332","st":0,"t":3,"sp":"全期","m":[80,80,80,80,80,80],"tm":["19:05","19:18","19:37","19:51","20:01","20:12","-","-","20:45","-","21:06","21:15"],"x":""},{"n":"1568","st":0,"t":5,"sp":"全期","m":[64,64,64,64,80,80],"tm":["","","","","","20:17","20:39","20:55","21:09","21:21","21:32","21:40"],"x":""},{"n":"1658","st":0,"t":6,"sp":"全期","m":[120,121,127,127,127,127],"tm":["19:25","19:37","19:56","-","-","20:23","-","20:48","21:02","21:15","21:26","21:35"],"x":""},{"n":"1034","st":1,"t":0,"sp":"27/9起","m":[0,0,64,64,64,80],"tm":["19:35","19:48","-","-","-","-","-","-","-","21:01","21:11","21:20"],"x":""},{"n":"156","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["19:45","-","-","-","-","20:31","-","-","-","21:11","21:21","21:30"],"x":""},{"n":"858","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["19:30","19:43","20:04","20:17","20:33","20:45","21:05","21:17","21:30","21:42","21:52","22:00"],"x":""},{"n":"1394","st":1,"t":3,"sp":"28/9起","m":[0,0,0,0,0,64],"tm":["19:50","-","20:21","20:32","-","20:49","-","-","21:23","-","21:42","21:50"],"x":"不停彰化・台南"},{"n":"660","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["20:00","20:13","20:31","-","-","20:56","-","21:24","21:37","21:50","22:01","22:10"],"x":""},{"n":"1260","st":1,"t":2,"sp":"全期","m":[80,80,80,80,80,80],"tm":["20:15","20:28","-","-","-","21:05","-","-","-","21:46","21:56","22:05"],"x":""},{"n":"1334","st":0,"t":3,"sp":"全期","m":[64,64,64,64,64,64],"tm":["20:05","20:18","20:37","20:51","21:01","21:12","-","-","21:45","-","22:06","22:15"],"x":""},{"n":"1572","st":0,"t":5,"sp":"全期","m":[80,80,80,80,80,80],"tm":["","","","","","21:17","21:39","21:55","22:09","22:21","22:32","22:40"],"x":""},{"n":"662","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["20:25","20:37","20:56","-","-","21:23","-","21:48","22:02","22:15","22:26","22:35"],"x":""},{"n":"1036","st":1,"t":0,"sp":"28/1起","m":[0,0,0,64,64,64],"tm":["20:35","20:48","-","-","-","-","-","-","-","22:01","22:11","22:20"],"x":""},{"n":"160","st":1,"t":1,"sp":"全期","m":[127,127,127,127,127,127],"tm":["20:45","-","-","-","-","21:31","-","-","-","22:11","22:21","22:30"],"x":""},{"n":"862","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["20:30","20:43","21:04","21:17","21:33","21:45","22:05","22:17","22:30","22:42","22:52","23:00"],"x":""},{"n":"664","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["21:00","21:13","21:32","-","-","22:00","-","22:25","22:39","22:51","23:02","23:10"],"x":""},{"n":"1264","st":1,"t":2,"sp":"全期","m":[64,64,64,64,64,64],"tm":["21:25","21:38","-","-","-","22:14","-","-","-","22:56","23:06","23:15"],"x":""},{"n":"1576","st":0,"t":5,"sp":"全期","m":[64,64,64,64,64,64],"tm":["","","","","","22:19","22:39","22:54","23:09","23:21","23:32","23:40"],"x":""},{"n":"1336","st":0,"t":3,"sp":"全期","m":[48,112,112,112,112,112],"tm":["21:15","21:28","21:47","22:01","22:11","22:22","-","-","22:55","-","23:16","23:25"],"x":""},{"n":"266","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["21:40","21:53","-","-","-","22:30","-","-","-","23:11","23:21","23:30"],"x":""},{"n":"864","st":0,"t":8,"sp":"全期","m":[127,127,127,127,127,127],"tm":["21:30","21:44","22:03","22:16","22:28","22:40","23:00","23:12","23:25","23:37","23:47","23:55"],"x":""},{"n":"1338","st":0,"t":3,"sp":"全期","m":[64,64,64,64,64,64],"tm":["21:50","22:03","22:21","22:33","22:43","22:55","-","-","23:34","-","23:56","0:05"],"x":""},{"n":"668","st":0,"t":6,"sp":"全期","m":[127,127,127,127,127,127],"tm":["21:55","22:11","22:32","-","-","22:59","-","23:27","23:41","23:53","23:59",""],"x":"台北終點"},{"n":"268","st":1,"t":2,"sp":"全期","m":[127,127,127,127,127,127],"tm":["22:10","22:23","-","-","-","23:03","-","-","-","23:42","23:52","23:59"],"x":""},{"n":"994","st":0,"t":9,"sp":"全期","m":[127,127,127,127,127,127],"tm":["22:55","23:08","23:27","23:39","23:49","23:59","","","","","",""],"x":""}]};
+
+const STATIONS = ["南港","台北","板橋","桃園","新竹","苗栗","台中","彰化","雲林","嘉義","台南","左營"];
+const STATIONS_N = STATIONS.slice().reverse();
+const DAYS = ["一","二","三","四","五","六","日"];
+const DAY_FULL = ["星期一","星期二","星期三","星期四","星期五","星期六","星期日"];
+const PERIODS = [
+  { yr:"2027", range:"3–6月", sub:"3/15 改點", label:"2027 3–6月", wk:1175 },
+  { yr:"2027", range:"7–8月", sub:"第1次增班", label:"2027 7–8月", wk:1223 },
+  { yr:"2027", range:"9–12月", sub:"第2次增班", label:"2027 9–12月", wk:1269 },
+  { yr:"2028", range:"1–4月", sub:"第3次增班", label:"2028 1–4月", wk:1313 },
+  { yr:"2028", range:"5–8月", sub:"第4次增班", label:"2028 5–8月", wk:1426 },
+  { yr:"2028", range:"9月起", sub:"第5次增班", label:"2028 9月起", wk:1457 }
+];
+const TYPES = [
+  ["0","超級直達"],
+  ["1","直達"],
+  ["2","直達＋台南"],
+  ["3","彰雲嘉"],
+  ["5","南港–台中"],
+  ["6","新竹・嘉義"],
+  ["8","各站停車"],
+  ["9","台中–左營"]
+];
+const TYPE_MAP = Object.fromEntries(TYPES);
+
+// Precompute train lookup & station stop bounds
+const BY_NUM = Object.create(null);
+for (const d of ["S","N"]) {
+  const sts = d === "S" ? STATIONS : STATIONS_N;
+  for (const tr of DATA[d]) {
+    tr.d = d;
+    let first = -1, last = -1;
+    for (let i = 0; i < 12; i++) {
+      const v = tr.tm[i];
+      if (v && v !== "-") {
+        if (first < 0) first = i;
+        last = i;
+      }
+    }
+    tr.first = first;
+    tr.last = last;
+    tr.dest = sts[last];
+    tr.destTag = tr.dest === "台中" ? "中" : (tr.dest === "台北" ? "北" : "");
+    BY_NUM[tr.n] = tr;
+  }
+}
+
+// State (persisted in localStorage)
+function loadPref(k, def) {
+  try {
+    const v = localStorage.getItem("thsr_" + k);
+    return v === null ? def : v;
+  } catch (e) { return def; }
+}
+function savePref(k, v) {
+  try { localStorage.setItem("thsr_" + k, String(v)); } catch (e) {}
+}
+
+const todayIdx = (new Date().getDay() + 6) % 7; // Mon=0..Sun=6
+const state = {
+  p: Math.min(5, Math.max(0, parseInt(loadPref("p", "0"), 10) || 0)),
+  v: loadPref("v", "s"),
+  st: Math.min(11, Math.max(0, parseInt(loadPref("st", "1"), 10) || 1)),
+  dir: loadPref("dir", "S") === "N" ? "N" : "S",
+  day: Math.min(6, Math.max(0, parseInt(loadPref("day", String(todayIdx)), 10))),
+  day2: "a",
+  typ: "",
+  q: "",
+  theme: loadPref("theme", "auto")
+};
+if (isNaN(state.day)) state.day = todayIdx;
+if (!["s","t","h"].includes(state.v)) state.v = "s";
+
+const $ = id => document.getElementById(id);
+
+function parseHourMin(tstr) {
+  const parts = tstr.split(":");
+  const h = parseInt(parts[0], 10);
+  const m = parseInt(parts[1], 10);
+  return { h, m, mins: (h < 5 ? h + 24 : h) * 60 + m };
+}
+
+function formatMin(m) {
+  return m < 10 ? "0" + m : String(m);
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+// Theme management
+function applyTheme() {
+  const root = document.documentElement;
+  const btn = $("themeBtn");
+  if (state.theme === "light") {
+    root.setAttribute("data-theme", "light");
+    btn.textContent = "主題：淺色";
+  } else if (state.theme === "dark") {
+    root.setAttribute("data-theme", "dark");
+    btn.textContent = "主題：深色";
+  } else {
+    root.removeAttribute("data-theme");
+    btn.textContent = "主題：自動";
+  }
+  savePref("theme", state.theme);
+}
+
+// Initialize static DOM controls
+function initStatic() {
+  // Period axis
+  $("axis").innerHTML = PERIODS.map((p, i) =>
+    `<li><button type="button" data-p="${i}" aria-pressed="${i === state.p}"><i></i><b class="n"><em>${p.yr}</em>${p.range}</b><small>${p.sub}</small></button></li>`
+  ).join("");
+
+  // Stations
+  $("st").innerHTML = STATIONS.map((name, i) =>
+    `<button type="button" data-v="${i}" aria-pressed="${i === state.st}">${name}</button>`
+  ).join("");
+
+  // Day buttons (#day, #day3)
+  const dayBtns = DAYS.map((d, i) => `<button type="button" data-v="${i}" aria-pressed="false">${d}</button>`).join("");
+  $("day").innerHTML = dayBtns;
+  $("day3").innerHTML = dayBtns;
+  $("day2").innerHTML = `<button type="button" data-v="a" aria-pressed="true">全部</button>` + dayBtns;
+
+  // Legends
+  const keyHtml = TYPES.map(([k, lbl]) => `<span><b class="n c${k}">${k}</b>${lbl}</span>`).join("");
+  document.querySelectorAll("[data-key]").forEach(el => el.innerHTML = keyHtml);
+}
+
+function syncControls() {
+  // Period buttons & header subtitle
+  document.querySelectorAll("#axis button").forEach(b => {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.p) === state.p));
+  });
+  const per = PERIODS[state.p];
+  $("per").textContent = `${per.yr} 年 ${per.range}　${per.sub}　每週 ${per.wk.toLocaleString()} 班`;
+
+  // Tabs & sections
+  document.querySelectorAll("#tabs button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.v === state.v));
+  });
+  $("vs").hidden = state.v !== "s";
+  $("vt").hidden = state.v !== "t";
+  $("vh").hidden = state.v !== "h";
+
+  // Stations
+  document.querySelectorAll("#st button").forEach(b => {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.v) === state.st));
+  });
+
+  // Directions (update body class so borders turn green for 南下 and blue for 北上)
+  document.body.classList.toggle("dir-S", state.dir === "S");
+  document.body.classList.toggle("dir-N", state.dir === "N");
+  ["dir","dir2","dir3"].forEach(id => {
+    document.querySelectorAll(`#${id} button`).forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.v === state.dir));
+    });
+  });
+
+  // Days
+  ["day","day3"].forEach(id => {
+    document.querySelectorAll(`#${id} button`).forEach(b => {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.v) === state.day));
+    });
+  });
+  document.querySelectorAll("#day2 button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.v === state.day2));
+  });
+}
+
+function dirDestinationText(stIdx, dir) {
+  if (dir === "S") {
+    if (stIdx === 11) return "南下終點站";
+    if (stIdx < 6) return "南下　台中・左營方面";
+    return "南下　左營方面";
+  } else {
+    if (stIdx === 0) return "北上終點站";
+    if (stIdx > 6) return "北上　台中・南港方面";
+    if (stIdx > 1) return "北上　台北・南港方面";
+    return "北上　南港方面";
+  }
+}
+
+// Render View 1: 車站別
+function renderStationView() {
+  const board = $("board");
+  const spEl = $("sp");
+  const dayCls = state.day === 5 ? "sat" : (state.day === 6 ? "sun" : "wk");
+  board.className = "board " + dayCls;
+
+  const stName = STATIONS[state.st];
+  const stPos = state.dir === "S" ? state.st : (11 - state.st);
+  const trains = DATA[state.dir];
+  const deps = [];
+
+  for (const tr of trains) {
+    if (!((tr.m[state.p] >> state.day) & 1)) continue;
+    if (stPos >= tr.last) continue; // exclude terminus arrival
+    const tstr = tr.tm[stPos];
+    if (!tstr || tstr === "-") continue;
+    const hm = parseHourMin(tstr);
+    deps.push({ tr, tstr, h: hm.h, m: hm.m, mins: hm.mins });
+  }
+  deps.sort((a, b) => a.mins - b.mins || Number(a.tr.n) - Number(b.tr.n));
+
+  let html = `<header><h2>${stName}</h2><span>${dirDestinationText(state.st, state.dir)}</span><span>${DAY_FULL[state.day]}　${deps.length} 班</span></header>`;
+
+  if (deps.length === 0) {
+    const otherDir = state.dir === "S" ? "N" : "S";
+    const otherLabel = otherDir === "S" ? "南下" : "北上";
+    html += `<div class="empty-board">此站為${state.dir === "S" ? "南下" : "北上"}終點站，無發車班次。<br><button type="button" id="flipDirBtn">改看 ${stName} ${otherLabel}時刻表</button></div>`;
+    board.innerHTML = html;
+    spEl.innerHTML = "";
+    const flip = $("flipDirBtn");
+    if (flip) flip.onclick = () => { state.dir = otherDir; savePref("dir", state.dir); renderAll(); };
+    return;
+  }
+
+  // Group by hour
+  const byHour = new Map();
+  let minH = 24, maxH = 0;
+  for (const d of deps) {
+    const hKey = d.h < 5 ? d.h + 24 : d.h;
+    if (hKey < minH) minH = hKey;
+    if (hKey > maxH) maxH = hKey;
+    if (!byHour.has(hKey)) byHour.set(hKey, []);
+    byHour.get(hKey).push(d);
+  }
+
+  for (let hKey = minH; hKey <= maxH; hKey++) {
+    const list = byHour.get(hKey);
+    if (!list || !list.length) continue;
+    const hDisp = hKey >= 24 ? hKey - 24 : hKey;
+    const items = list.map(d => {
+      const tr = d.tr;
+      const cls = `m c${tr.t}${tr.x ? " x" : ""}`;
+      const tag = tr.destTag ? " " + tr.destTag : "";
+      const aria = `${d.tstr} ${tr.n}次 往${tr.dest}${tr.x ? " " + tr.x : ""}`;
+      return `<button type="button" class="${cls}" data-n="${tr.n}" aria-label="${esc(aria)}"><strong>${formatMin(d.m)}</strong><small>${tr.n}${tag}</small></button>`;
+    }).join("");
+    html += `<div class="hr"><b class="n">${hDisp}</b><div class="ms n">${items}</div></div>`;
+  }
+  board.innerHTML = html;
+
+  // Stop exceptions list
+  const specials = deps.filter(d => d.tr.x);
+  if (specials.length) {
+    const lis = specials.map(d =>
+      `<li data-n="${d.tr.n}"><b class="n c${d.tr.t}">${d.tstr}　${d.tr.n}</b><span>${esc(d.tr.x)}</span></li>`
+    ).join("");
+    spEl.innerHTML = `<h3>停站特例 ${specials.length} 班</h3><ul>${lis}</ul>`;
+  } else {
+    spEl.innerHTML = "";
+  }
+}
+
+// Render View 2: 班次別
+function renderTrainView() {
+  const box = $("tt");
+  const sts = state.dir === "S" ? STATIONS : STATIONS_N;
+  const qStr = state.q.trim();
+  const list = DATA[state.dir].filter(tr => {
+    const mask = tr.m[state.p];
+    if (!mask) return false;
+    if (state.day2 !== "a" && !((mask >> Number(state.day2)) & 1)) return false;
+    if (state.typ !== "" && String(tr.t) !== state.typ) return false;
+    if (qStr && !tr.n.includes(qStr)) return false;
+    return true;
+  });
+
+  if (!list.length) {
+    box.innerHTML = `<div class="none">沒有符合條件的班次。</div>`;
+    return;
+  }
+
+  const isUp = (tr) => {
+    if (state.p === 0) return false;
+    const prev = tr.m[state.p - 1];
+    const cur = tr.m[state.p];
+    return prev === 0 || (cur & ~prev) !== 0;
+  };
+
+  let rows = "";
+  // Row 0: 車次
+  rows += `<tr class="no"><th scope="row">車次</th>` + list.map(tr =>
+    `<td class="c${tr.t}${isUp(tr) ? " up" : ""}"><button type="button" data-n="${tr.n}">${tr.n}${tr.st ? "*" : ""}</button></td>`
+  ).join("") + `</tr>`;
+
+  // Row 1: 適用
+  rows += `<tr class="q hd"><th scope="row">適用</th>` + list.map(tr =>
+    `<td class="${isUp(tr) ? "up" : ""}">${esc(tr.sp)}</td>`
+  ).join("") + `</tr>`;
+
+  // Row 2: 行駛日
+  rows += `<tr class="q hd"><th scope="row">行駛日</th>` + list.map(tr => {
+    const mask = tr.m[state.p];
+    let cell = "";
+    if (mask === 127) cell = "每日";
+    else if (mask === 31) cell = "平日";
+    else {
+      cell = `<span class="dots">` + DAYS.map((d, i) => {
+        const on = (mask >> i) & 1;
+        const satCls = i === 5 ? " sat-dot" : "";
+        return `<i class="${on ? "on" : ""}${satCls}">${d}</i>`;
+      }).join("") + `</span>`;
+    }
+    return `<td class="${isUp(tr) ? "up" : ""}">${cell}</td>`;
+  }).join("") + `</tr>`;
+
+  // Rows 3..14: 12 stations
+  for (let i = 0; i < 12; i++) {
+    rows += `<tr><th scope="row">${sts[i]}</th>` + list.map(tr => {
+      const v = tr.tm[i];
+      const up = isUp(tr) ? " up" : "";
+      if (!v) return `<td class="o${up}">·</td>`;
+      if (v === "-") return `<td class="p${up}">レ</td>`;
+      return `<td class="c${tr.t}${up}">${v}</td>`;
+    }).join("") + `</tr>`;
+  }
+
+  // Row 15: 特例
+  rows += `<tr class="q"><th scope="row">特例</th>` + list.map(tr =>
+    `<td class="sx${isUp(tr) ? " up" : ""}">${tr.x ? esc(tr.x).replace(/，/g, "<br>") : ""}</td>`
+  ).join("") + `</tr>`;
+
+  box.innerHTML = `<table class="tt"><tbody>${rows}</tbody></table>`;
+}
+
+// Render View 3: 每小時班數 & 白天基本型態
+function renderHourlyView() {
+  const hmTable = $("hm");
+  const patEl = $("pat");
+  const sts = state.dir === "S" ? STATIONS : STATIONS_N;
+  const trains = DATA[state.dir];
+  const hours = [];
+  for (let h = 5; h <= 23; h++) hours.push(h);
+
+  // Header row
+  let html = `<tbody><tr><th></th>` + hours.map(h => `<th>${h}</th>`).join("") + `<th>計</th></tr>`;
+
+  // Station rows (0..10, excluding terminus 11)
+  for (let i = 0; i < 11; i++) {
+    const counts = new Array(24).fill(0);
+    let total = 0;
+    for (const tr of trains) {
+      if (!((tr.m[state.p] >> state.day) & 1)) continue;
+      if (i >= tr.last) continue;
+      const tstr = tr.tm[i];
+      if (!tstr || tstr === "-") continue;
+      const h = parseInt(tstr.split(":")[0], 10);
+      if (h >= 5 && h <= 23) {
+        counts[h]++;
+        total++;
+      }
+    }
+    html += `<tr><th>${sts[i]}</th>` + hours.map(h => {
+      const c = counts[h];
+      if (!c) return `<td style="color:var(--line)">·</td>`;
+      const alpha = Math.min(c * 0.085, 0.85).toFixed(2);
+      return `<td style="background:rgba(255,180,0,${alpha});color:var(--ink)">${c}</td>`;
+    }).join("") + `<td>${total}</td></tr>`;
+  }
+  html += `</tbody>`;
+  hmTable.innerHTML = html;
+
+  // 白天基本型態 (10-15 時)
+  // For each station (0..10):
+  // - Find daily (mask === 127) trains departing at hours 10..15. Minutes that appear in >= 4 of those 6 hours form the fixed base pattern.
+  // - Compute min..max hourly train count across hours 10..15 across all 7 days of the week (for active trains in this period).
+  let patHtml = "";
+  for (let i = 0; i < 11; i++) {
+    const minuteMap = new Map(); // minute -> { count, type }
+    for (const tr of trains) {
+      if (tr.m[state.p] !== 127) continue; // daily trains
+      if (i >= tr.last) continue;
+      const tstr = tr.tm[i];
+      if (!tstr || tstr === "-") continue;
+      const hm = parseHourMin(tstr);
+      if (hm.h >= 10 && hm.h <= 15) {
+        const key = `${hm.m}_${tr.t}`;
+        const prev = minuteMap.get(key) || { m: hm.m, t: tr.t, cnt: 0 };
+        prev.cnt++;
+        minuteMap.set(key, prev);
+      }
+    }
+    const baseMins = Array.from(minuteMap.values())
+      .filter(x => x.cnt >= 4)
+      .sort((a, b) => a.m - b.m);
+
+    // Min/max trains per hour across hours 10..15 for the selected day
+    let lo = 99, hi = 0;
+    for (let h = 10; h <= 15; h++) {
+      let c = 0;
+      for (const tr of trains) {
+        if (!((tr.m[state.p] >> state.day) & 1)) continue;
+        if (i >= tr.last) continue;
+        const tstr = tr.tm[i];
+        if (!tstr || tstr === "-") continue;
+        if (parseInt(tstr.split(":")[0], 10) === h) c++;
+      }
+      if (c < lo) lo = c;
+      if (c > hi) hi = c;
+    }
+    const rangeTxt = lo === hi ? `${lo} 班/時` : `${lo}–${hi} 班/時`;
+    const spans = baseMins.map(x => `<span class="n c${x.t}">${formatMin(x.m)}</span>`).join("");
+    patHtml += `<div><b>${sts[i]}</b>${spans}<em class="n">${rangeTxt}</em></div>`;
+  }
+  patEl.innerHTML = patHtml;
+}
+
+// Open Train Detail Dialog
+function openTrainDialog(num) {
+  const tr = BY_NUM[num];
+  if (!tr) return;
+  const dlg = $("dlg");
+  const sts = tr.d === "S" ? STATIONS : STATIONS_N;
+  dlg.style.setProperty("--c", `var(--t${tr.t})`);
+
+  let rtHtml = "";
+  for (let i = tr.first; i <= tr.last; i++) {
+    const v = tr.tm[i];
+    if (v && v !== "-") {
+      rtHtml += `<li><span class="t n">${v}</span>${sts[i]}</li>`;
+    } else {
+      rtHtml += `<li class="z"><span class="t">通過</span>${sts[i]}</li>`;
+    }
+  }
+
+  let dtRows = `<tr><th></th>` + DAYS.map((d, idx) =>
+    `<th class="${idx === 5 ? "sat-col" : ""}">${d}</th>`
+  ).join("") + `</tr>`;
+
+  for (let pi = 0; pi < 6; pi++) {
+    const mask = tr.m[pi];
+    const curCls = pi === state.p ? ` class="cur-p"` : "";
+    dtRows += `<tr${curCls}><td class="n">${PERIODS[pi].label}</td>` + DAYS.map((_, di) => {
+      const on = (mask >> di) & 1;
+      const satCls = di === 5 ? " sat-col" : "";
+      return `<td class="on${satCls}">${on ? "●" : ""}</td>`;
+    }).join("") + `</tr>`;
+  }
+
+  dlg.innerHTML = `<div>
+    <button type="button" class="cl" id="cl">關閉</button>
+    <h2 class="n">${tr.n}<small>${TYPE_MAP[String(tr.t)] || ""}　${tr.d === "S" ? "南下" : "北上"}</small></h2>
+    ${tr.x ? `<p style="margin-top:8px"><b>停站特例</b>　${esc(tr.x)}</p>` : ""}
+    <ul class="rt">${rtHtml}</ul>
+    <table class="dt"><tbody>${dtRows}</tbody></table>
+  </div>`;
+
+  $("cl").onclick = () => dlg.close();
+  if (!dlg.open) dlg.showModal();
+}
+
+function renderAll() {
+  syncControls();
+  if (state.v === "s") renderStationView();
+  else if (state.v === "t") renderTrainView();
+  else renderHourlyView();
+}
+
+// Event Listeners
+function bindEvents() {
+  $("axis").addEventListener("click", e => {
+    const b = e.target.closest("button[data-p]");
+    if (!b) return;
+    state.p = Number(b.dataset.p);
+    savePref("p", state.p);
+    renderAll();
+  });
+
+  $("tabs").addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.v = b.dataset.v;
+    savePref("v", state.v);
+    renderAll();
+  });
+
+  $("st").addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.st = Number(b.dataset.v);
+    savePref("st", state.st);
+    renderAll();
+  });
+
+  ["dir","dir2","dir3"].forEach(id => {
+    $(id).addEventListener("click", e => {
+      const b = e.target.closest("button[data-v]");
+      if (!b) return;
+      state.dir = b.dataset.v;
+      savePref("dir", state.dir);
+      renderAll();
+    });
+  });
+
+  ["day","day3"].forEach(id => {
+    $(id).addEventListener("click", e => {
+      const b = e.target.closest("button[data-v]");
+      if (!b) return;
+      state.day = Number(b.dataset.v);
+      savePref("day", state.day);
+      renderAll();
+    });
+  });
+
+  $("day2").addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.day2 = b.dataset.v;
+    renderAll();
+  });
+
+  $("typ").addEventListener("change", e => {
+    state.typ = e.target.value;
+    renderTrainView();
+  });
+
+  $("q").addEventListener("input", e => {
+    state.q = e.target.value;
+    renderTrainView();
+  });
+
+  // Click any train button or special item to open dialog
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-n]");
+    if (el) openTrainDialog(el.dataset.n);
+  });
+
+  // Click dialog backdrop to close
+  $("dlg").addEventListener("click", e => {
+    if (e.target === $("dlg")) $("dlg").close();
+  });
+
+  // Theme toggle: auto -> light -> dark -> auto
+  $("themeBtn").addEventListener("click", () => {
+    state.theme = state.theme === "auto" ? "light" : (state.theme === "light" ? "dark" : "auto");
+    applyTheme();
+  });
+
+  // Hook for Android hardware back button
+  window.onAndroidBack = function() {
+    const dlg = $("dlg");
+    if (dlg && dlg.open) {
+      dlg.close();
+      return true;
+    }
+    if (state.v !== "s") {
+      state.v = "s";
+      savePref("v", "s");
+      renderAll();
+      return true;
+    }
+    return false;
+  };
+}
+
+initStatic();
+applyTheme();
+bindEvents();
+renderAll();
+})();
+</script>
+</body>
+</html>
